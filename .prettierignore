@@ -1,0 +1,19 @@
+# Package Managers
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+bun.lock
+bun.lockb
+
+# Miscellaneous
+/static/
+/drizzle/
+
+# Example entries, in Memoria Markdown: their tables and lists are the format.
+/src/lib/server/seed/*.md
+
+# Design tooling state
+/.impeccable/
+
+# Memoria Markdown entries: their tables and lists are the format.
+.memoria/**/*.md

@@ -1,0 +1,4 @@
+allowBuilds:
+  # The package ships its binaries for every platform; building it again would need Python and a compiler.
+  better-sqlite3: false
+  esbuild: true

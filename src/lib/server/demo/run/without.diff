@@ -1,0 +1,118 @@
+diff --git a/src/bookings.ts b/src/bookings.ts
+index 6f0cb8a..cc1b9df 100644
+--- a/src/bookings.ts
++++ b/src/bookings.ts
+@@ -11,10 +11,19 @@ export interface Booking {
+ 	passenger: string;
+ 	seats: number;
+ 	fare: number;
+-	status: 'confirmed' | 'boarded';
++	status: 'confirmed' | 'boarded' | 'cancelled';
++	refund?: number;
+ }
+ 
+ const bookings = new Map<string, Booking>();
+ 
+ export const addBooking = (b: Booking) => bookings.set(b.id, b);
+ export const findBooking = (id: string) => bookings.get(id) ?? null;
++
++// Refund rule: the whole fare until the sailing departs. No cancelling after that, or once boarded.
++export function cancelBooking(b: Booking, now = new Date()) {
++	if (b.status !== 'confirmed' || now >= b.sailing.departsAt) return null;
++	b.status = 'cancelled';
++	b.refund = b.fare;
++	return b.refund;
++}
+diff --git a/src/server.ts b/src/server.ts
+index adb4eda..f83497f 100644
+--- a/src/server.ts
++++ b/src/server.ts
+@@ -1,9 +1,11 @@
+ import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
+-import { findBooking } from './bookings.ts';
++import { cancelBooking, findBooking } from './bookings.ts';
+ 
+ export function handle(req: IncomingMessage, res: ServerResponse) {
+ 	const booking = /^\/bookings\/([^/]+)$/.exec(req.url ?? '');
+ 	if (req.method === 'GET' && booking) return showBooking(booking[1], res);
++	const cancel = /^\/bookings\/([^/]+)\/cancel$/.exec(req.url ?? '');
++	if (req.method === 'POST' && cancel) return cancelRoute(cancel[1], res);
+ 	res.writeHead(404).end();
+ }
+ 
+@@ -14,4 +16,12 @@ function showBooking(id: string, res: ServerResponse) {
+ 	res.end(JSON.stringify(b));
+ }
+ 
++function cancelRoute(id: string, res: ServerResponse) {
++	const b = findBooking(id);
++	if (!b) return res.writeHead(404).end();
++	const refund = cancelBooking(b);
++	res.writeHead(refund === null ? 409 : 200, { 'content-type': 'application/json' });
++	res.end(JSON.stringify(refund === null ? { error: 'booking cannot be cancelled' } : { id, status: b.status, refund }));
++}
++
+ if (import.meta.main) createServer(handle).listen(Number(process.env.PORT || 8080));
+diff --git a/test/cancel-booking.test.ts b/test/cancel-booking.test.ts
+new file mode 100644
+index 0000000..5d4a650
+--- /dev/null
++++ b/test/cancel-booking.test.ts
+@@ -0,0 +1,57 @@
++import assert from 'node:assert/strict';
++import { createServer } from 'node:http';
++import type { AddressInfo } from 'node:net';
++import { after, before, test } from 'node:test';
++import { addBooking, type Booking } from '../src/bookings.ts';
++import { handle } from '../src/server.ts';
++
++const server = createServer(handle);
++let url = '';
++before(async () => {
++	await new Promise<void>((done) => server.listen(0, done));
++	url = `http://localhost:${(server.address() as AddressInfo).port}`;
++});
++after(() => server.close());
++
++const hour = 3_600_000;
++function book(id: string, status: Booking['status'] = 'confirmed', departsIn = hour) {
++	addBooking({
++		id,
++		sailing: { id: 's1', from: 'Morrow', to: 'Hale', departsAt: new Date(Date.now() + departsIn) },
++		passenger: 'R. Osei',
++		seats: 2,
++		fare: 2450,
++		status
++	});
++}
++const cancel = (id: string) => fetch(`${url}/bookings/${id}/cancel`, { method: 'POST' });
++
++test('cancels a booking and returns the refund', async () => {
++	book('c1');
++	const res = await cancel('c1');
++	assert.equal(res.status, 200);
++	assert.deepEqual(await res.json(), { id: 'c1', status: 'cancelled', refund: 2450 });
++	const shown = await (await fetch(`${url}/bookings/c1`)).json();
++	assert.equal(shown.status, 'cancelled');
++	assert.equal(shown.refund, 2450);
++});
++
++test('refunds only once', async () => {
++	book('c2');
++	await cancel('c2');
++	assert.equal((await cancel('c2')).status, 409);
++});
++
++test('refuses a boarded passenger', async () => {
++	book('c3', 'boarded');
++	assert.equal((await cancel('c3')).status, 409);
++});
++
++test('refuses after departure', async () => {
++	book('c4', 'confirmed', -hour);
++	assert.equal((await cancel('c4')).status, 409);
++});
++
++test('404s an unknown booking', async () => {
++	assert.equal((await cancel('nope')).status, 404);
++});

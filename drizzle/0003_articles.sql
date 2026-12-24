@@ -1,0 +1,1 @@
+ALTER TABLE `revision` ADD `body` text DEFAULT '' NOT NULL;

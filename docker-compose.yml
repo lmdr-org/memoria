@@ -1,0 +1,22 @@
+# docker compose up -d, then open http://localhost:3000 and follow the setup page.
+# Back up: docker compose exec memoria node cli.js backup
+services:
+  memoria:
+    # To run your own build: docker build -t memoria . and image: memoria
+    image: ghcr.io/lmdr-org/memoria:latest
+    restart: unless-stopped
+    ports:
+      # This machine only, until the setup page is answered: whoever opens it first
+      # becomes the admin. Then put a reverse proxy in front, or write '3000:3000'.
+      - '127.0.0.1:3000:3000'
+    volumes:
+      - memoria-data:/data
+    # Optional. Everything else is set from the Admin pages.
+    # environment:
+    #   OIDC_ISSUER: https://sso.example.com/realms/acme
+    #   OIDC_CLIENT_ID: memoria
+    #   OIDC_CLIENT_SECRET: change-me
+    #   OIDC_LABEL: Acme SSO
+
+volumes:
+  memoria-data:

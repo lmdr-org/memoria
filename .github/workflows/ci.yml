@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm check
+      - run: pnpm test
+      - run: pnpm build
+
+  # The image as a newcomer runs it: the demonstration, then an empty instance.
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build --tag memoria .
+      - name: The demonstration answers
+        run: |
+          docker run --detach --name demo --publish 3000:3000 --env MEMORIA_DEMO=true memoria
+          curl --retry 20 --retry-delay 1 --retry-all-errors -fsS http://localhost:3000/healthz
+          curl -fsS http://localhost:3000/tour | grep -q 'What an agent gets'
+          curl -fsS 'http://localhost:3000/context.md?project=booking-api' | grep -q 'MUST'
+      - name: An empty instance opens its setup page, and backs itself up
+        run: |
+          docker run --detach --name instance --publish 3001:3000 --volume data:/data memoria
+          curl --retry 20 --retry-delay 1 --retry-all-errors -fsS http://localhost:3001/healthz
+          curl -fsSL http://localhost:3001/ | grep -q 'Set up this instance'
+          docker exec instance node cli.js backup

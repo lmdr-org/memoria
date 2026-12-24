@@ -1,0 +1,178 @@
+diff --git a/src/bookings.ts b/src/bookings.ts
+index 6f0cb8a..3d6e639 100644
+--- a/src/bookings.ts
++++ b/src/bookings.ts
+@@ -11,10 +11,30 @@ export interface Booking {
+ 	passenger: string;
+ 	seats: number;
+ 	fare: number;
+-	status: 'confirmed' | 'boarded';
++	status: 'confirmed' | 'boarded' | 'cancelled';
++	cancelledAt?: Date;
+ }
+ 
+ const bookings = new Map<string, Booking>();
+ 
+ export const addBooking = (b: Booking) => bookings.set(b.id, b);
+ export const findBooking = (id: string) => bookings.get(id) ?? null;
++
++const DAY = 24 * 60 * 60 * 1000;
++
++// Full fare until 24 hours before departure, half until departure, nothing after.
++// A half is rounded down to the penny: finance reconciles on that rule.
++export function refundDue(b: Booking, at: Date) {
++	const left = b.sailing.departsAt.getTime() - at.getTime();
++	if (left >= DAY) return b.fare;
++	if (left > 0) return Math.floor(b.fare / 2);
++	return 0;
++}
++
++// The booking is kept: the manifest must show who was expected aboard.
++export function cancelBooking(b: Booking, at: Date) {
++	const refund = refundDue(b, at);
++	b.status = 'cancelled';
++	b.cancelledAt = at;
++	return refund;
++}
+diff --git a/src/server.ts b/src/server.ts
+index adb4eda..f34194c 100644
+--- a/src/server.ts
++++ b/src/server.ts
+@@ -1,9 +1,11 @@
+ import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
+-import { findBooking } from './bookings.ts';
++import { cancelBooking, findBooking } from './bookings.ts';
+ 
+ export function handle(req: IncomingMessage, res: ServerResponse) {
+ 	const booking = /^\/bookings\/([^/]+)$/.exec(req.url ?? '');
+ 	if (req.method === 'GET' && booking) return showBooking(booking[1], res);
++	const cancellation = /^\/bookings\/([^/]+)\/cancellation$/.exec(req.url ?? '');
++	if (req.method === 'POST' && cancellation) return createCancellation(cancellation[1], req, res);
+ 	res.writeHead(404).end();
+ }
+ 
+@@ -14,4 +16,35 @@ function showBooking(id: string, res: ServerResponse) {
+ 	res.end(JSON.stringify(b));
+ }
+ 
++// First answer given for each booking and Idempotency-Key, sent again on a retry.
++const cancellations = new Map<string, string>();
++
++function createCancellation(id: string, req: IncomingMessage, res: ServerResponse) {
++	const b = findBooking(id);
++	if (!b) return problem(res, 404, 'booking-not-found', 'No such booking');
++	const header = req.headers['idempotency-key'];
++	const key = header ? JSON.stringify([id, header]) : null;
++	let answer = key ? cancellations.get(key) : undefined;
++	if (!answer) {
++		if (b.status === 'cancelled') return problem(res, 409, 'booking-cancelled', 'The booking is already cancelled');
++		if (b.status === 'boarded') return problem(res, 409, 'booking-boarded', 'The passenger has already boarded');
++		// The API never pays: finance pays the amount due overnight.
++		const amount = cancelBooking(b, new Date());
++		answer = JSON.stringify({
++			bookingId: b.id,
++			status: b.status,
++			cancelledAt: b.cancelledAt,
++			refund: { amount, currency: 'GBP' }
++		});
++		if (key) cancellations.set(key, answer);
++	}
++	res.writeHead(200, { 'content-type': 'application/json' });
++	res.end(answer);
++}
++
++function problem(res: ServerResponse, status: number, type: string, title: string) {
++	res.writeHead(status, { 'content-type': 'application/problem+json' });
++	res.end(JSON.stringify({ type: `/problems/${type}`, title, status }));
++}
++
+ if (import.meta.main) createServer(handle).listen(Number(process.env.PORT || 8080));
+diff --git a/test/cancel-booking.test.ts b/test/cancel-booking.test.ts
+new file mode 100644
+index 0000000..73b9457
+--- /dev/null
++++ b/test/cancel-booking.test.ts
+@@ -0,0 +1,83 @@
++import assert from 'node:assert/strict';
++import { createServer } from 'node:http';
++import type { AddressInfo } from 'node:net';
++import { after, before, test } from 'node:test';
++import { addBooking, findBooking, refundDue, type Booking } from '../src/bookings.ts';
++import { handle } from '../src/server.ts';
++
++const server = createServer(handle);
++let url = '';
++before(async () => {
++	await new Promise<void>((done) => server.listen(0, done));
++	url = `http://localhost:${(server.address() as AddressInfo).port}`;
++});
++after(() => server.close());
++
++const HOUR = 60 * 60 * 1000;
++
++function booking(id: string, hoursLeft: number, status: Booking['status'] = 'confirmed'): Booking {
++	const departsAt = new Date(Date.now() + hoursLeft * HOUR);
++	const b: Booking = {
++		id,
++		sailing: { id: 's1', from: 'Morrow', to: 'Hale', departsAt },
++		passenger: 'R. Osei',
++		seats: 2,
++		fare: 2451,
++		status
++	};
++	addBooking(b);
++	return b;
++}
++
++const cancel = (id: string, key?: string) =>
++	fetch(`${url}/bookings/${id}/cancellation`, {
++		method: 'POST',
++		headers: key ? { 'Idempotency-Key': key } : {}
++	});
++
++test('refunds by the time left before departure, rounding a half down', () => {
++	const b = booking('r1', 48);
++	const before = (ms: number) => refundDue(b, new Date(b.sailing.departsAt.getTime() - ms));
++	assert.equal(before(24 * HOUR), 2451);
++	assert.equal(before(24 * HOUR - 1), 1225);
++	assert.equal(before(1), 1225);
++	assert.equal(before(0), 0);
++	assert.equal(before(-HOUR), 0);
++});
++
++test('cancels a booking, keeps it and says what comes back', async () => {
++	booking('c1', 48);
++	const res = await cancel('c1');
++	assert.equal(res.status, 200);
++	const body = await res.json();
++	assert.deepEqual(body.refund, { amount: 2451, currency: 'GBP' });
++	assert.equal(body.status, 'cancelled');
++	assert.equal(body.cancelledAt, findBooking('c1')?.cancelledAt?.toISOString());
++	assert.equal(findBooking('c1')?.status, 'cancelled');
++});
++
++test('gives the first answer again when the key comes back', async () => {
++	const b = booking('c2', 48);
++	const first = await (await cancel('c2', 'k1')).text();
++	b.sailing.departsAt = new Date(Date.now() + HOUR);
++	const again = await cancel('c2', 'k1');
++	assert.equal(again.status, 200);
++	assert.equal(await again.text(), first);
++});
++
++test('answers problems for unknown, cancelled and boarded bookings', async () => {
++	booking('c3', 48);
++	await cancel('c3', 'k2');
++	booking('c4', 48, 'boarded');
++	for (const [id, status, type] of [
++		['nope', 404, 'booking-not-found'],
++		['c3', 409, 'booking-cancelled'],
++		['c4', 409, 'booking-boarded']
++	] as const) {
++		const res = await cancel(id, 'other');
++		assert.equal(res.status, status);
++		assert.equal(res.headers.get('content-type'), 'application/problem+json');
++		assert.equal((await res.json()).type, `/problems/${type}`);
++	}
++	assert.equal(findBooking('c4')?.status, 'boarded');
++});
