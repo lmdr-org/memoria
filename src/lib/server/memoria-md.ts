@@ -50,7 +50,7 @@ import { splitFrontMatter } from './front-matter.ts';
  * A plan is the same, with `target:` and `stage:` in its front matter, and its
  * tasks under ## Tasks, one per item:
  *
- *   - [ ] #4 @mara +boarding-app Create the TOTP key in OpenBao
+ *   - [ ] #4 @mara +boarding-app Create the TOTP key in the vault
  *     Details, indented: what to run, what "done" means.
  *   - [x] #2 2026-11-15 @agent Write the hook
  *

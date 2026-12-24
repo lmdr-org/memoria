@@ -40,7 +40,7 @@ describe('the graph of projects', () => {
 	});
 
 	it('places a project named only by a relation', () => {
-		const h = layoutProjects([...PROJECTS, p('missatger', ['pocketbase'])]);
+		const h = layoutProjects([...PROJECTS, p('courier', ['pocketbase'])]);
 		expect(h.nodes.find((n) => n.slug === 'pocketbase')?.missing).toBe(true);
 	});
 

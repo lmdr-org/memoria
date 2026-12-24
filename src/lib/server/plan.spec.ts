@@ -8,9 +8,9 @@ kind: plan
 slug: core-suite-vault-secrets
 space: core-suite
 project: core-suite
-title: OpenBao secrets for the hardening
-summary: The secrets each PocketBase server needs in OpenBao before the hardening hooks are deployed.
-tags: [openbao, secrets]
+title: Vault secrets for the hardening
+summary: The secrets each PocketBase server needs in Vault before the hardening hooks are deployed.
+tags: [vault, secrets]
 target: 0.6.0
 stage: active
 ---
@@ -27,7 +27,7 @@ A missing secret must never keep PocketBase from starting.
   Before the hooks are deployed.
 
   \`\`\`sh
-  bao kv put kv/core/main CORE_TOTP_KEY="$(openssl rand -base64 32)"
+  vault kv put kv/core/main CORE_TOTP_KEY="$(openssl rand -base64 32)"
   \`\`\`
 - [x] #1 2026-11-15 @agent Write the encrypted TOTP hook
 - [ ] Document the lost-key runbook
@@ -54,7 +54,7 @@ describe('plans in Memoria Markdown', () => {
 			[4, false, '', null, 'Document the lost-key runbook']
 		]);
 		expect(c.tasks[0].details).toBe(
-			'Before the hooks are deployed.\n\n```sh\nbao kv put kv/core/main CORE_TOTP_KEY="$(openssl rand -base64 32)"\n```'
+			'Before the hooks are deployed.\n\n```sh\nvault kv put kv/core/main CORE_TOTP_KEY="$(openssl rand -base64 32)"\n```'
 		);
 		expect(c.tasks[1].doneOn).toBe('2026-11-15');
 	});
@@ -116,7 +116,7 @@ describe('ticking a task', () => {
 		expect(md).toContain('Active plan of core-suite, for 0.6.0.');
 		expect(md).toContain('## Tasks, 1 of 3 done');
 		expect(md).toContain('- [ ] #3 @mara +atlas Create the TOTP key of the main server');
-		expect(md).toContain('  bao kv put kv/core/main');
+		expect(md).toContain('  vault kv put kv/core/main');
 		expect(md).toContain('Done: #1;');
 		expect(md).not.toContain('Write the encrypted TOTP hook');
 	});

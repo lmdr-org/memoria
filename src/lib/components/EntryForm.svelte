@@ -544,7 +544,7 @@
 								<input
 									name="task.{i}.text"
 									bind:value={t.text}
-									placeholder="Create the signing key in OpenBao"
+									placeholder="Create the signing key in the vault"
 									aria-label="Task {i + 1}"
 								/>
 								<input
