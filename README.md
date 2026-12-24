@@ -288,3 +288,9 @@ The script sends `.memoria/` as merged on the default branch, never local edits,
 ## Code from other projects
 
 The build lists every package its pages use, with its licence, at `/_app/licenses.md`. One is not under a permissive licence: [elkjs](https://github.com/kieler/elkjs), which Mermaid uses to lay out diagrams, is under the EPL-2.0, and its source is at that address.
+
+## Licence
+
+Memoria is under the [MIT licence](LICENSE).
+
+The entries that ship with it are yours to copy without credit, under [CC0](LICENSES/CC0-1.0.txt): the starter entries in `src/lib/server/seed/`, and the demonstration's entries and recorded commits in `src/lib/server/demo/`.
