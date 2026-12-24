@@ -147,9 +147,9 @@
 		space.
 	</p>
 	<div class="code by-hand" {@attach copyable}>
-		<span class="code-lang">sh</span><button type="button" class="code-copy" data-copy hidden
-			>Copy</button
-		>
+		<span class="code-lang">sh</span><button type="button" class="code-copy" data-copy hidden>
+			Copy
+		</button>
 		<pre><code>{install}</code></pre>
 	</div>
 	{#if sync}
@@ -159,9 +159,14 @@
 				masked variable or secret <code>MEMORIA_SYNC_TOKEN</code>; it is not shown again.
 			</p>
 			<div class="code">
-				<span class="code-lang">token</span><button type="button" class="code-copy" data-copy hidden
-					>Copy</button
+				<span class="code-lang">token</span><button
+					type="button"
+					class="code-copy"
+					data-copy
+					hidden
 				>
+					Copy
+				</button>
 				<pre><code>{sync.token}</code></pre>
 			</div>
 			<p>
@@ -175,21 +180,23 @@
 						type="button"
 						class="code-copy"
 						data-copy
-						hidden>Copy</button
+						hidden
 					>
+						Copy
+					</button>
 					<pre><code>{j.yaml}</code></pre>
 				</div>
 			{/each}
 		</div>
 	{/if}
 	<table class="spec sync-table">
-		<thead
-			><tr
-				><th scope="col">Space</th><th scope="col">Sync</th><th scope="col"
-					><span class="visually-hidden">Actions</span></th
-				></tr
-			></thead
-		>
+		<thead>
+			<tr>
+				<th scope="col">Space</th><th scope="col">Sync</th><th scope="col">
+					<span class="visually-hidden">Actions</span>
+				</th>
+			</tr>
+		</thead>
 		<tbody>
 			{#each data.spaces as s (s.id)}
 				<tr>
@@ -203,13 +210,13 @@
 							<span class="muted">Off</span>
 						{/if}
 					</td>
-					<td class="actions-cell"
-						><div class="sync-actions">
+					<td class="actions-cell">
+						<div class="sync-actions">
 							<form method="POST" action="?/syncToken" use:enhance>
 								<input type="hidden" name="space" value={s.slug} />
-								<button class="linkish" type="submit"
-									>{s.sync?.tokens ? 'New token' : 'Create a sync token'}</button
-								>
+								<button class="linkish" type="submit">
+									{s.sync?.tokens ? 'New token' : 'Create a sync token'}
+								</button>
 							</form>
 							{#if s.sync?.tokens}
 								<form method="POST" action="?/revokeSync" use:enhance>

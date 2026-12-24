@@ -18,11 +18,11 @@
 <section class="part-section" class:changed {id} {lang} aria-labelledby="{id}-h">
 	<h2 id="{id}-h">
 		<span class="num">{num ?? ''}</span>
-		<span
-			>{title}{#if changed}<span class="visually-hidden">
-					(changed in this revision)</span
-				>{/if}{#if aux}<span class="aux">{aux}</span>{/if}</span
-		>
+		<span>
+			{title}{#if changed}<span class="visually-hidden">
+					(changed in this revision)
+				</span>{/if}{#if aux}<span class="aux">{aux}</span>{/if}
+		</span>
 	</h2>
 	{@render children()}
 </section>

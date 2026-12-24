@@ -18,9 +18,9 @@
 				<tr>
 					<td><strong>{row.component}</strong></td>
 					<td data-label="Version">{row.version}</td>
-					<td data-label={row.note ? 'Notes' : undefined} class:muted={!row.note}
-						>{row.note ?? ''}</td
-					>
+					<td data-label={row.note ? 'Notes' : undefined} class:muted={!row.note}>
+						{row.note ?? ''}
+					</td>
 				</tr>
 			{/each}
 		</tbody>

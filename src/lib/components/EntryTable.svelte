@@ -46,8 +46,9 @@
 						<span class="sub mono">{r.slug}{local ? '' : ` r${r.number}`}</span>
 					</td>
 					<td data-label="Type"><span class="kind">{KIND_LABELS[r.kind].one}</span></td>
-					{#if showSpace}<td data-label="Space"><a href="/s/{r.space.slug}">{r.space.name}</a></td
-						>{/if}
+					{#if showSpace}<td data-label="Space">
+							<a href="/s/{r.space.slug}">{r.space.name}</a>
+						</td>{/if}
 					<td data-label={r.appliesTo ? 'Applies to' : undefined} class="applies">{r.appliesTo}</td>
 					<td data-label="Size" class="num nowrap">{r.tokens.toLocaleString('en')} tokens</td>
 					{#if !local}

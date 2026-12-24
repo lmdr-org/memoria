@@ -147,23 +147,27 @@
 						class="tool"
 						title={t.title}
 						disabled={mode === 'preview'}
-						onclick={() => tool(t.command)}>{t.label}</button
+						onclick={() => tool(t.command)}
 					>
+						{t.label}
+					</button>
 				{/each}
 			</div>
 			<div class="modes" role="group" aria-label="View">
-				<button type="button" aria-pressed={mode === 'write'} onclick={() => (mode = 'write')}
-					>Write</button
-				>
-				<button type="button" aria-pressed={mode === 'preview'} onclick={() => (mode = 'preview')}
-					>Preview</button
-				>
+				<button type="button" aria-pressed={mode === 'write'} onclick={() => (mode = 'write')}>
+					Write
+				</button>
+				<button type="button" aria-pressed={mode === 'preview'} onclick={() => (mode = 'preview')}>
+					Preview
+				</button>
 				<button
 					type="button"
 					class="split-mode"
 					aria-pressed={mode === 'split'}
-					onclick={() => (mode = 'split')}>Side by side</button
+					onclick={() => (mode = 'split')}
 				>
+					Side by side
+				</button>
 			</div>
 		</div>
 	{/if}

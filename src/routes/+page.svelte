@@ -94,13 +94,13 @@
 </form>
 
 <nav class="kinds" aria-label="Filter by type">
-	<a href={href({ kind: null })} aria-current={!data.kind ? 'true' : undefined}
-		>All<span class="n">{data.total}</span></a
-	>
+	<a href={href({ kind: null })} aria-current={!data.kind ? 'true' : undefined}>
+		All<span class="n">{data.total}</span>
+	</a>
 	{#each KINDS as k (k)}
-		<a href={href({ kind: k })} aria-current={data.kind === k ? 'true' : undefined}
-			>{KIND_LABELS[k].many}<span class="n">{data.byKind[k]}</span></a
-		>
+		<a href={href({ kind: k })} aria-current={data.kind === k ? 'true' : undefined}>
+			{KIND_LABELS[k].many}<span class="n">{data.byKind[k]}</span>
+		</a>
 	{/each}
 </nav>
 
@@ -129,8 +129,9 @@
 						href={href({ tag: data.tag === t.tag ? '' : t.tag })}
 						aria-current={data.tag === t.tag ? 'true' : undefined}
 						title={data.tag === t.tag ? 'Remove this filter' : undefined}
-						>{t.tag}<span class="n">{t.n}</span></a
 					>
+						{t.tag}<span class="n">{t.n}</span>
+					</a>
 				{/each}
 			</nav>
 		</div>
@@ -143,13 +144,15 @@
 					href={langHref(l)}
 					hreflang={l}
 					lang={l}
-					aria-current={data.lang === l ? 'true' : undefined}>{LANG_NAMES[l].native}</a
+					aria-current={data.lang === l ? 'true' : undefined}
 				>
+					{LANG_NAMES[l].native}
+				</a>
 			{/each}
-			<span class="muted coverage"
-				>{data.translated[fr]} of {data.translated.of} articles and datasheets in {LANG_NAMES[fr]
-					.english}</span
-			>
+			<span class="muted coverage">
+				{data.translated[fr]} of {data.translated.of} articles and datasheets in {LANG_NAMES[fr]
+					.english}
+			</span>
 		</nav>
 	{/if}
 </div>
@@ -208,8 +211,9 @@
 					<a
 						class="button primary"
 						href="/propose{data.q ? `?title=${encodeURIComponent(data.q)}` : ''}"
-						>Propose an entry</a
 					>
+						Propose an entry
+					</a>
 				</p>
 			{/if}
 		</div>

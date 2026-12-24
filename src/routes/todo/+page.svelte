@@ -50,8 +50,10 @@
 		{#each whos as w (w.value)}
 			<a
 				href={href('who', w.value || null)}
-				aria-current={data.who === w.value ? 'true' : undefined}>{w.label}</a
+				aria-current={data.who === w.value ? 'true' : undefined}
 			>
+				{w.label}
+			</a>
 		{/each}
 	</div>
 	{#if data.projects.length > 1}

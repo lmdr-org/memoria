@@ -28,9 +28,9 @@
 		<section>
 			<h2>With your organisation account</h2>
 			<div class="actions">
-				{#each providers as p (p.id)}<a class="button primary" href="/login/{p.id}"
-						>Continue with {p.label}</a
-					>{/each}
+				{#each providers as p (p.id)}<a class="button primary" href="/login/{p.id}">
+						Continue with {p.label}
+					</a>{/each}
 			</div>
 		</section>
 	{/if}

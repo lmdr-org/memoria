@@ -29,13 +29,13 @@
 						<td class="nowrap">{c.date}</td>
 						<td>
 							<a class="row-link" href="/e/{c.slug}?rev={c.number}">{c.title}</a>
-							<span class="sub"
-								><span class="kind">{KIND_LABELS[c.kind].one}</span> · {c.space.name} · r{c.number}</span
-							>
+							<span class="sub">
+								<span class="kind">{KIND_LABELS[c.kind].one}</span> · {c.space.name} · r{c.number}
+							</span>
 						</td>
-						<td data-label="Change"
-							>{c.message} <a class="sub" href="/r/{c.id}">Review record</a></td
-						>
+						<td data-label="Change">
+							{c.message} <a class="sub" href="/r/{c.id}">Review record</a>
+						</td>
 						<td data-label="Author"><a href="/u/{c.author}">@{c.author}</a></td>
 						<td><State state={c.state} /></td>
 					</tr>

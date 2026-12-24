@@ -76,12 +76,12 @@
 							: 'Tick it when it is done'
 						: 'Signed-in people and their agents tick tasks'}
 				>
-					<svg class="mark" viewBox="0 0 16 16" aria-hidden="true"
-						><rect class="box" x="1.5" y="1.5" width="13" height="13" /><path
+					<svg class="mark" viewBox="0 0 16 16" aria-hidden="true">
+						<rect class="box" x="1.5" y="1.5" width="13" height="13" /><path
 							class="tick"
 							d="M4.25 8.25l2.5 2.5 5-5.5"
-						/></svg
-					>
+						/>
+					</svg>
 					<span class="n">#{t.id}</span>
 					<span class="visually-hidden">{done ? ', done: reopen' : ', tick as done'}</span>
 				</button>
@@ -90,8 +90,9 @@
 				<p class="text">{@html t.html}</p>
 				<p class="meta">
 					{#if t.whoLabel}<span class="who" class:agent={t.who === 'agent'}>{t.whoLabel}</span>{/if}
-					{#if t.project && t.project !== here}<a class="mono" href="/e/{t.project}">+{t.project}</a
-						>{/if}
+					{#if t.project && t.project !== here}<a class="mono" href="/e/{t.project}">
+							+{t.project}
+						</a>{/if}
 					{#if t.plan && showPlan}<a href="/e/{t.plan.slug}#task-{t.id}">{t.plan.title}</a>{/if}
 					{#if done && t.doneOn}<span>done {t.doneOn}</span>{/if}
 				</p>

@@ -89,12 +89,12 @@
 					title={isDone ? 'Marked as run. Click to unmark.' : 'Mark this step as run'}
 					onclick={() => toggle(i)}
 				>
-					<svg class="mark" viewBox="0 0 16 16" aria-hidden="true"
-						><rect class="box" x="1.5" y="1.5" width="13" height="13" /><path
+					<svg class="mark" viewBox="0 0 16 16" aria-hidden="true">
+						<rect class="box" x="1.5" y="1.5" width="13" height="13" /><path
 							class="tick"
 							d="M4.25 8.25l2.5 2.5 5-5.5"
-						/></svg
-					>
+						/>
+					</svg>
 					<span class="n">{label(i)}</span>
 					<span class="visually-hidden">{isDone ? ', marked as run' : ', mark as run'}</span>
 				</button>

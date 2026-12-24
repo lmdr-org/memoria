@@ -19,21 +19,22 @@
 		<li class:done={steps.standards > 0}>
 			<span class="n">1</span>
 			<p>
-				{#if steps.standards}A standard is approved.{:else if steps.waiting}<a href="/review"
-						>Decide on {review}</a
-					>
+				{#if steps.standards}A standard is approved.{:else if steps.waiting}<a href="/review">
+						Decide on {review}
+					</a>
 					waiting for you, or <a href="/propose?kind=standard">write a standard</a> of your own. Agents
-					get what you approve.{:else}<a href="/propose?kind=standard">Write your first standard</a
-					>: one rule every project here should follow. Then approve it.{/if}
+					get what you approve.{:else}<a href="/propose?kind=standard">
+						Write your first standard
+					</a>: one rule every project here should follow. Then approve it.{/if}
 			</p>
 			{#if steps.standards}<span class="state">Done</span>{/if}
 		</li>
 		<li class:done={steps.connected}>
 			<span class="n">2</span>
 			<p>
-				{#if steps.connected}An agent has read this instance.{:else}<a href="/connect"
-						>Connect an agent</a
-					>, then ask it which standards apply to its project.{/if}
+				{#if steps.connected}An agent has read this instance.{:else}<a href="/connect">
+						Connect an agent
+					</a>, then ask it which standards apply to its project.{/if}
 			</p>
 			{#if steps.connected}<span class="state">Done</span>{/if}
 		</li>

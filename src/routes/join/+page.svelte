@@ -24,9 +24,9 @@
 <div class="ways">
 	{#if providers.length}
 		<div class="actions">
-			{#each providers as p (p.id)}<a class="button primary" href="/login/{p.id}"
-					>Continue with {p.label}</a
-				>{/each}
+			{#each providers as p (p.id)}<a class="button primary" href="/login/{p.id}">
+					Continue with {p.label}
+				</a>{/each}
 		</div>
 	{/if}
 	{#if data.localAccounts}<SignupForm {form} submit="Create my account" />{/if}

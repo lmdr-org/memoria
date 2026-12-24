@@ -49,50 +49,50 @@
 	<Section id="access" title="Access">
 		<fieldset class="choices">
 			<legend>Reading</legend>
-			<label class="choice"
-				><input type="radio" name="visibility" value="members" bind:group={visibility} /> Members only;
-				agents need an API token</label
-			>
-			<label class="choice"
-				><input type="radio" name="visibility" value="public" bind:group={visibility} /> Everyone, without
-				an account</label
-			>
+			<label class="choice">
+				<input type="radio" name="visibility" value="members" bind:group={visibility} /> Members only;
+				agents need an API token
+			</label>
+			<label class="choice">
+				<input type="radio" name="visibility" value="public" bind:group={visibility} /> Everyone, without
+				an account
+			</label>
 		</fieldset>
 		<fieldset class="choices">
 			<legend>Joining</legend>
-			<label class="choice"
-				><input type="radio" name="join" value="invite" bind:group={join} /> By invitation link only</label
-			>
-			<label class="choice"
-				><input type="radio" name="join" value="open" bind:group={join} /> Anyone who can sign in becomes
-				a member</label
-			>
+			<label class="choice">
+				<input type="radio" name="join" value="invite" bind:group={join} /> By invitation link only
+			</label>
+			<label class="choice">
+				<input type="radio" name="join" value="open" bind:group={join} /> Anyone who can sign in becomes
+				a member
+			</label>
 		</fieldset>
 		<label class="choice single">
 			<input type="checkbox" name="localAccounts" bind:checked={localAccounts} />
-			<span
-				>Email and password accounts{#if !anyProvider}<span class="muted"
-						>, the only way in until a provider is configured</span
-					>{/if}</span
-			>
+			<span>
+				Email and password accounts{#if !anyProvider}<span class="muted">
+						, the only way in until a provider is configured
+					</span>{/if}
+			</span>
 		</label>
 	</Section>
 
 	<Section id="publishing" title="Publishing">
 		<fieldset class="choices">
 			<legend>Recipes</legend>
-			<label class="choice"
-				><input
+			<label class="choice">
+				<input
 					type="radio"
 					name="recipePublishing"
 					value="immediate"
 					bind:group={recipePublishing}
-				/> Live for people at once, reviewed afterwards</label
-			>
-			<label class="choice"
-				><input type="radio" name="recipePublishing" value="review" bind:group={recipePublishing} /> Reviewed
-				before anyone sees them</label
-			>
+				/> Live for people at once, reviewed afterwards
+			</label>
+			<label class="choice">
+				<input type="radio" name="recipePublishing" value="review" bind:group={recipePublishing} /> Reviewed
+				before anyone sees them
+			</label>
 		</fieldset>
 		<div class="numbers">
 			<div class="field">
@@ -143,12 +143,13 @@
 		</div>
 		<label class="choice single">
 			<input type="checkbox" name="selfReview" bind:checked={selfReview} />
-			<span
-				>Authors who may approve can approve their own revisions, even when others could<span
+			<span>
+				Authors who may approve can approve their own revisions, even when others could<span
 					class="muted"
-					>. While nobody else can, they always may. The sign-off and what agents read say so.</span
-				></span
-			>
+				>
+					. While nobody else can, they always may. The sign-off and what agents read say so.
+				</span>
+			</span>
 		</label>
 		<div class="actions submit">
 			<button class="button primary" type="submit">Save settings</button>

@@ -133,9 +133,9 @@
 			{#if unchanged.length && !data.isNewEntry}
 				<p class="unchanged">
 					Unchanged: {unchanged.map((d) => d.label).join(', ')}.
-					<button type="button" class="linkish" onclick={() => (showAll = !showAll)}
-						>{showAll ? 'Hide them' : 'Show them'}</button
-					>
+					<button type="button" class="linkish" onclick={() => (showAll = !showAll)}>
+						{showAll ? 'Hide them' : 'Show them'}
+					</button>
 				</p>
 			{/if}
 		</Section>
@@ -146,9 +146,9 @@
 					{#each data.reviews as v (v.id)}
 						<li>
 							<p class="who">
-								<span class="state" class:objected={v.verdict === 'object'}
-									>{v.verdict === 'approve' ? 'Approved' : 'Objected'}</span
-								>
+								<span class="state" class:objected={v.verdict === 'object'}>
+									{v.verdict === 'approve' ? 'Approved' : 'Objected'}
+								</span>
 								<a href="/u/{v.reviewer}">@{v.reviewer}</a>
 								<span class="muted">{v.date}</span>
 							</p>
@@ -235,16 +235,20 @@
 							name="verdict"
 							value="approve"
 							disabled={busy !== null}
-							aria-busy={busy === 'approve' ? 'true' : undefined}>Approve</button
+							aria-busy={busy === 'approve' ? 'true' : undefined}
 						>
+							Approve
+						</button>
 						<button
 							class="button danger"
 							type="submit"
 							name="verdict"
 							value="object"
 							disabled={busy !== null}
-							aria-busy={busy === 'object' ? 'true' : undefined}>Object</button
+							aria-busy={busy === 'object' ? 'true' : undefined}
 						>
+							Object
+						</button>
 					</div>
 				</form>
 			{:else}

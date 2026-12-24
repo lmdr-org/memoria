@@ -120,24 +120,24 @@
 		<Section id="access" num="3" title="Who reads and who joins">
 			<fieldset class="choices">
 				<legend>Reading</legend>
-				<label class="choice"
-					><input type="radio" name="visibility" value="members" bind:group={visibility} /> Members only.
-					Agents need an API token. For a company.</label
-				>
-				<label class="choice"
-					><input type="radio" name="visibility" value="public" bind:group={visibility} /> Everyone, without
-					an account. For a public community.</label
-				>
+				<label class="choice">
+					<input type="radio" name="visibility" value="members" bind:group={visibility} /> Members only.
+					Agents need an API token. For a company.
+				</label>
+				<label class="choice">
+					<input type="radio" name="visibility" value="public" bind:group={visibility} /> Everyone, without
+					an account. For a public community.
+				</label>
 			</fieldset>
 			<fieldset class="choices">
 				<legend>Joining</legend>
-				<label class="choice"
-					><input type="radio" name="join" value="invite" bind:group={join} /> By invitation link only.</label
-				>
-				<label class="choice"
-					><input type="radio" name="join" value="open" bind:group={join} /> Anyone who can sign in becomes
-					a member. Safe with single sign-on restricted to your organisation.</label
-				>
+				<label class="choice">
+					<input type="radio" name="join" value="invite" bind:group={join} /> By invitation link only.
+				</label>
+				<label class="choice">
+					<input type="radio" name="join" value="open" bind:group={join} /> Anyone who can sign in becomes
+					a member. Safe with single sign-on restricted to your organisation.
+				</label>
 			</fieldset>
 		</Section>
 
@@ -147,22 +147,22 @@
 			</p>
 			<fieldset class="choices">
 				<legend>Recipes</legend>
-				<label class="choice"
-					><input
+				<label class="choice">
+					<input
 						type="radio"
 						name="recipePublishing"
 						value="immediate"
 						bind:group={recipePublishing}
-					/> Live for people at once, reviewed afterwards, with revert. Like a wiki.</label
-				>
-				<label class="choice"
-					><input
+					/> Live for people at once, reviewed afterwards, with revert. Like a wiki.
+				</label>
+				<label class="choice">
+					<input
 						type="radio"
 						name="recipePublishing"
 						value="review"
 						bind:group={recipePublishing}
-					/> Reviewed before anyone sees them.</label
-				>
+					/> Reviewed before anyone sees them.
+				</label>
 			</fieldset>
 			<div class="pair narrow">
 				<div class="field">
@@ -187,11 +187,11 @@
 		<Section id="content" num="5" title="Starting content">
 			<label class="choice">
 				<input type="checkbox" name="starters" bind:checked={starters} />
-				<span
-					>Load the starter entries: three standards most teams share (commit messages, secrets,
+				<span>
+					Load the starter entries: three standards most teams share (commit messages, secrets,
 					tests for bug fixes), a Postgres recipe and a skill that reviews a change against your
-					standards. They wait for your approval: agents get the ones you keep.</span
-				>
+					standards. They wait for your approval: agents get the ones you keep.
+				</span>
 			</label>
 			<div class="actions submit">
 				<button class="button primary" type="submit">Create the instance</button>

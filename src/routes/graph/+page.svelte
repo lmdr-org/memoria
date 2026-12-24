@@ -26,9 +26,9 @@
 
 {#if data.relations}
 	<p class="legend">
-		<span class="key"
-			>A <svg width="34" height="8" aria-hidden="true"><path d="M1 4h32" /></svg> B</span
-		>
+		<span class="key">
+			A <svg width="34" height="8" aria-hidden="true"><path d="M1 4h32" /></svg> B
+		</span>
 		A uses B. A figure in vermilion counts a project's open tasks; each name opens its datasheet, where
 		<em>Graph</em> shows what is around it.
 	</p>

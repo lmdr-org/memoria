@@ -46,9 +46,9 @@
 
 {#snippet code(lang: string, text: string)}
 	<div class="code">
-		<span class="code-lang">{lang}</span><button type="button" class="code-copy" data-copy hidden
-			>Copy</button
-		>
+		<span class="code-lang">{lang}</span><button type="button" class="code-copy" data-copy hidden>
+			Copy
+		</button>
 		<pre><code>{text}</code></pre>
 	</div>
 {/snippet}
@@ -104,27 +104,27 @@
 					{#each differences as d (d.what)}
 						<tr>
 							<td class="what">{d.what}</td>
-							<td data-label="Without"
-								>{#if d.code}<code>{d.without}</code>{:else}{d.without}{/if}</td
-							>
-							<td data-label="With"
-								>{#if d.code}<code>{d.with}</code>{:else}{d.with}{/if}</td
-							>
-							<td data-label="Asked by"
-								><a class="nowrap" href="/e/{d.from}#rule-{d.rule.toLowerCase()}"
-									>{d.from} {d.rule}</a
-								></td
-							>
+							<td data-label="Without">
+								{#if d.code}<code>{d.without}</code>{:else}{d.without}{/if}
+							</td>
+							<td data-label="With">
+								{#if d.code}<code>{d.with}</code>{:else}{d.with}{/if}
+							</td>
+							<td data-label="Asked by">
+								<a class="nowrap" href="/e/{d.from}#rule-{d.rule.toLowerCase()}">
+									{d.from}
+									{d.rule}
+								</a>
+							</td>
 						</tr>
 					{/each}
 					<tr>
 						<td class="what">The commit</td>
 						<td data-label="Without">{run.without.commit}</td>
 						<td data-label="With">{run.with.commit}</td>
-						<td data-label="Asked by"
-							><a class="nowrap" href="/e/conventional-commits#rule-r1">conventional-commits R1</a
-							></td
-						>
+						<td data-label="Asked by">
+							<a class="nowrap" href="/e/conventional-commits#rule-r1">conventional-commits R1</a>
+						</td>
 					</tr>
 				</tbody>
 			</table>

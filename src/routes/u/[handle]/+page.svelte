@@ -32,21 +32,25 @@
 			{#if data.authored.length}
 				<div class="table-scroll">
 					<table class="spec stack">
-						<thead
-							><tr
-								><th scope="col">Entry</th><th scope="col">Rev</th><th scope="col">Change</th><th
-									scope="col">Filed</th
-								><th scope="col">State</th></tr
-							></thead
-						>
+						<thead>
+							<tr>
+								<th scope="col">Entry</th><th scope="col">Rev</th><th scope="col">Change</th><th
+									scope="col"
+								>
+									Filed
+								</th><th scope="col">State</th>
+							</tr>
+						</thead>
 						<tbody>
 							{#each data.authored as a (a.id)}
 								<tr>
-									<td
-										><a class="row-link" href="/e/{a.slug}?rev={a.number}">{a.title}</a><span
-											class="sub"><span class="kind">{KIND_LABELS[a.kind].one}</span></span
-										></td
-									>
+									<td>
+										<a class="row-link" href="/e/{a.slug}?rev={a.number}">{a.title}</a><span
+											class="sub"
+										>
+											<span class="kind">{KIND_LABELS[a.kind].one}</span>
+										</span>
+									</td>
 									<td class="nowrap"><a href="/r/{a.id}">r{a.number}</a></td>
 									<td data-label="Change">{a.message}</td>
 									<td data-label="Filed" class="nowrap">{a.createdAt}</td>
@@ -65,23 +69,25 @@
 			{#if data.reviewed.length}
 				<div class="table-scroll">
 					<table class="spec stack">
-						<thead
-							><tr
-								><th scope="col">Entry</th><th scope="col">Rev</th><th scope="col">Verdict</th><th
-									scope="col">Date</th
-								></tr
-							></thead
-						>
+						<thead>
+							<tr>
+								<th scope="col">Entry</th><th scope="col">Rev</th><th scope="col">Verdict</th><th
+									scope="col"
+								>
+									Date
+								</th>
+							</tr>
+						</thead>
 						<tbody>
 							{#each data.reviewed as r (r.revisionId)}
 								<tr>
 									<td><a class="row-link" href="/r/{r.revisionId}">{r.title}</a></td>
 									<td class="nowrap">r{r.number}</td>
-									<td data-label="Verdict"
-										><span class="state" class:objected={r.verdict === 'object'}
-											>{r.verdict === 'approve' ? 'Approved' : 'Objected'}</span
-										></td
-									>
+									<td data-label="Verdict">
+										<span class="state" class:objected={r.verdict === 'object'}>
+											{r.verdict === 'approve' ? 'Approved' : 'Objected'}
+										</span>
+									</td>
 									<td data-label="Date" class="nowrap">{r.createdAt}</td>
 								</tr>
 							{/each}
@@ -103,8 +109,10 @@
 				<dt>Owns</dt>
 				<dd>
 					{#if data.owns.length}{#each data.owns as s, i (s.slug)}{i ? ', ' : ''}<a
-								href="/s/{s.slug}">{s.name}</a
-							>{/each}{:else}<span class="muted">no space</span>{/if}
+								href="/s/{s.slug}"
+							>
+								{s.name}
+							</a>{/each}{:else}<span class="muted">no space</span>{/if}
 				</dd>
 			</dl>
 			{#if data.viewerAdmin && !data.self}<p>

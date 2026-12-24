@@ -183,9 +183,9 @@
 
 {#snippet code(lang: string, text: string)}
 	<div class="code">
-		<span class="code-lang">{lang}</span><button type="button" class="code-copy" data-copy hidden
-			>Copy</button
-		>
+		<span class="code-lang">{lang}</span><button type="button" class="code-copy" data-copy hidden>
+			Copy
+		</button>
 		<pre><code>{text}</code></pre>
 	</div>
 {/snippet}
@@ -258,9 +258,9 @@
 				{:else}
 					<p class="lead">
 						{#if data.needsToken}{name} is members-only. <a href="/login?next=/connect">Sign in</a> to
-							create a token.{:else}Reading needs no token. <a href="/login?next=/connect"
-								>Sign in</a
-							> to let agents propose entries.{/if}
+							create a token.{:else}Reading needs no token. <a href="/login?next=/connect">
+								Sign in
+							</a> to let agents propose entries.{/if}
 					</p>
 				{/if}
 			</Section>
@@ -320,9 +320,9 @@
 			{#if !data.counts.standards}
 				<p class="lead">
 					No standard is served yet, so agents will answer that none applies.
-					{#if local}<a href="/propose?kind=standard">Write one</a> first.{:else}<a href="/review"
-							>Approve one</a
-						>
+					{#if local}<a href="/propose?kind=standard">Write one</a> first.{:else}<a href="/review">
+							Approve one
+						</a>
 						or <a href="/propose?kind=standard">write one</a> first.{/if}
 				</p>
 			{/if}
@@ -360,9 +360,9 @@
 					placeholder="typescript, sveltekit, docker"
 					list="known-tags"
 				/>
-				<datalist id="known-tags"
-					>{#each data.tags as t (t)}<option value={t}></option>{/each}</datalist
-				>
+				<datalist id="known-tags">
+					{#each data.tags as t (t)}<option value={t}></option>{/each}
+				</datalist>
 			</div>
 			{@render code('markdown', snippet)}
 		</Section>
@@ -390,10 +390,10 @@
 				<p class="lead">
 					{#if local}A skill, <code>{server}</code>, that turns notes, a guide or a problem just
 						solved into files in <code>{local.dir}/</code>, checks that they load, and leaves them
-						for you to commit. Commit it too, so the whole team has it:{:else}A skill, <code
-							>{server}</code
-						>, that turns notes, a guide or a problem just solved into {name} entries, and proposes them
-						for review with your token:{/if}
+						for you to commit. Commit it too, so the whole team has it:{:else}A skill, <code>
+							{server}
+						</code>, that turns notes, a guide or a problem just solved into {name} entries, and proposes
+						them for review with your token:{/if}
 				</p>
 				{@render code('sh', filingCommand)}
 				<p class="muted small">
@@ -412,53 +412,55 @@
 				<table class="spec">
 					<thead><tr><th scope="col">Endpoint</th><th scope="col">Returns</th></tr></thead>
 					<tbody>
-						<tr
-							><td><code>GET /standards.md?tags=</code></td><td
-								>Every standard for a stack, rules only, in one fetch.</td
-							></tr
-						>
-						<tr
-							><td><code>GET /llms.txt</code></td><td
-								>The index of {local ? '' : 'reviewed '}entries, by type, with sizes in tokens.</td
-							></tr
-						>
-						<tr
-							><td><code>GET /e/&lbrace;slug&rbrace;.md</code></td><td
-								>One entry as compact Markdown; <code>?full=1</code> adds the notes.</td
-							></tr
-						>
-						<tr
-							><td><code>GET /e/&lbrace;slug&rbrace;/SKILL.md</code></td><td
-								>A skill, ready for an agent.</td
-							></tr
-						>
-						<tr
-							><td><code>GET /api/search?q=&amp;kind=</code></td><td
-								>Matches as JSON, without bodies.</td
-							></tr
-						>
-						<tr
-							><td><code>GET /e/&lbrace;slug&rbrace;/source.md</code></td><td
-								>An entry as Memoria Markdown, to edit{local ? '' : '; it may be unreviewed'}.</td
-							></tr
-						>
-						<tr
-							><td><code>GET /okf.zip</code></td><td
-								>Every {local ? '' : 'reviewed '}entry as files other tools read, in the
+						<tr>
+							<td><code>GET /standards.md?tags=</code></td><td>
+								Every standard for a stack, rules only, in one fetch.
+							</td>
+						</tr>
+						<tr>
+							<td><code>GET /llms.txt</code></td><td>
+								The index of {local ? '' : 'reviewed '}entries, by type, with sizes in tokens.
+							</td>
+						</tr>
+						<tr>
+							<td><code>GET /e/&lbrace;slug&rbrace;.md</code></td><td>
+								One entry as compact Markdown; <code>?full=1</code> adds the notes.
+							</td>
+						</tr>
+						<tr>
+							<td><code>GET /e/&lbrace;slug&rbrace;/SKILL.md</code></td><td>
+								A skill, ready for an agent.
+							</td>
+						</tr>
+						<tr>
+							<td><code>GET /api/search?q=&amp;kind=</code></td><td>
+								Matches as JSON, without bodies.
+							</td>
+						</tr>
+						<tr>
+							<td><code>GET /e/&lbrace;slug&rbrace;/source.md</code></td><td>
+								An entry as Memoria Markdown, to edit{local ? '' : '; it may be unreviewed'}.
+							</td>
+						</tr>
+						<tr>
+							<td><code>GET /okf.zip</code></td><td>
+								Every {local ? '' : 'reviewed '}entry as files other tools read, in the
 								<a
 									href="https://github.com/open-knowledge-format/open-knowledge-format"
-									rel="noopener noreferrer">Open Knowledge Format</a
-								>.</td
-							></tr
-						>
+									rel="noopener noreferrer"
+								>
+									Open Knowledge Format
+								</a>.
+							</td>
+						</tr>
 						{#if !data.demo}
-							<tr
-								><td><code>POST /api/entries</code></td><td
-									>{local
+							<tr>
+								<td><code>POST /api/entries</code></td><td>
+									{local
 										? 'Writes one entry sent as Memoria Markdown to its file.'
-										: 'Files one entry sent as Memoria Markdown, as the token’s owner.'}</td
-								></tr
-							>
+										: 'Files one entry sent as Memoria Markdown, as the token’s owner.'}
+								</td>
+							</tr>
 						{/if}
 					</tbody>
 				</table>

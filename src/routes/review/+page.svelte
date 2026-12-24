@@ -54,9 +54,9 @@
 					<li>
 						<p class="who">
 							<a href="/e/{rep.slug}" class="mono">{rep.slug}</a>
-							<span class="muted"
-								>reported by <a href="/u/{rep.reporter}">@{rep.reporter}</a> on {rep.date}</span
-							>
+							<span class="muted">
+								reported by <a href="/u/{rep.reporter}">@{rep.reporter}</a> on {rep.date}
+							</span>
 						</p>
 						<p>{rep.reason}</p>
 						<form method="POST" action="?/resolve" use:enhance class="actions">

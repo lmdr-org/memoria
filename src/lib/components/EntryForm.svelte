@@ -284,8 +284,8 @@
 
 		<section class="part-section" aria-labelledby="f-head">
 			<h2 id="f-head">
-				<span class="num"></span><span
-					>{kind === 'standard'
+				<span class="num"></span><span>
+					{kind === 'standard'
 						? 'Standard'
 						: kind === 'skill'
 							? 'Skill'
@@ -295,8 +295,8 @@
 									? 'Article'
 									: kind === 'plan'
 										? 'Plan'
-										: 'Problem'}</span
-				>
+										: 'Problem'}
+				</span>
 			</h2>
 
 			<div class="field">
@@ -325,8 +325,9 @@
 				<div class="field">
 					<label for="slug">Slug</label>
 					<p class="hint" id="slug-hint">
-						The permanent name. Agents fetch <code>/e/{slug || 'slug'}.md</code
-						>{#if kind === 'skill'}; it is also the skill’s name{/if}.
+						The permanent name. Agents fetch <code>
+							/e/{slug || 'slug'}.md
+						</code>{#if kind === 'skill'}; it is also the skill’s name{/if}.
 					</p>
 					<input
 						id="slug"
@@ -382,10 +383,10 @@
 				<fieldset class="field abouts">
 					<legend class="label">It describes</legend>
 					{#each ABOUTS as a (a)}
-						<label class="choice"
-							><input type="radio" name="about" value={a} bind:group={about} />
-							<span><strong>{ABOUT_LABELS[a].one}</strong>: {ABOUT_LABELS[a].blurb}</span></label
-						>
+						<label class="choice">
+							<input type="radio" name="about" value={a} bind:group={about} />
+							<span><strong>{ABOUT_LABELS[a].one}</strong>: {ABOUT_LABELS[a].blurb}</span>
+						</label>
 					{/each}
 				</fieldset>
 			{/if}
@@ -414,9 +415,11 @@
 					</p>
 					<select id="partOf" name="partOf" bind:value={partOf} aria-describedby="partof-hint">
 						<option value="">None</option>
-						{#each projects.filter((p) => p.slug !== typedSlug) as p (p.slug)}<option value={p.slug}
-								>{p.title}</option
-							>{/each}
+						{#each projects.filter((p) => p.slug !== typedSlug) as p (p.slug)}<option
+								value={p.slug}
+							>
+								{p.title}
+							</option>{/each}
 					</select>
 					{#if err('partOf')}<p class="error">{err('partOf')}</p>{/if}
 				</div>
@@ -441,11 +444,10 @@
 					<fieldset class="field stages">
 						<legend class="label">Stage</legend>
 						{#each STAGES as st (st)}
-							<label class="choice"
-								><input type="radio" name="stage" value={st} bind:group={stage} />
-								<span><strong>{STAGE_LABELS[st].one}</strong>: {STAGE_LABELS[st].blurb}</span
-								></label
-							>
+							<label class="choice">
+								<input type="radio" name="stage" value={st} bind:group={stage} />
+								<span><strong>{STAGE_LABELS[st].one}</strong>: {STAGE_LABELS[st].blurb}</span>
+							</label>
 						{/each}
 					</fieldset>
 				</div>
@@ -535,10 +537,10 @@
 								<legend class="visually-hidden">Task {i + 1}</legend>
 								<input type="hidden" name="task.{i}.id" value={t.id} />
 								<input type="hidden" name="task.{i}.doneOn" value={t.doneOn} />
-								<label class="done-box"
-									><input type="checkbox" name="task.{i}.done" bind:checked={t.done} />
-									<span class="tn">{t.id ? `#${t.id}` : 'new'}</span></label
-								>
+								<label class="done-box">
+									<input type="checkbox" name="task.{i}.done" bind:checked={t.done} />
+									<span class="tn">{t.id ? `#${t.id}` : 'new'}</span>
+								</label>
 								<input
 									name="task.{i}.text"
 									bind:value={t.text}
@@ -570,30 +572,32 @@
 									type="button"
 									class="linkish"
 									onclick={() => (tasks = tasks.filter((_, j) => j !== i))}
-									aria-label="Remove task {i + 1}">Remove</button
+									aria-label="Remove task {i + 1}"
 								>
+									Remove
+								</button>
 								{#if rowErr('tasks', i)}<p class="error">{rowErr('tasks', i)}</p>{/if}
 							</fieldset>
 						{/each}
 					</div>
 					<p>
-						<button type="button" class="linkish" onclick={() => tasks.push(newTask())}
-							>Add a task</button
-						>
+						<button type="button" class="linkish" onclick={() => tasks.push(newTask())}>
+							Add a task
+						</button>
 					</p>
 				</section>
 			{/if}
 		{:else}<section class="part-section" aria-labelledby="f-env">
 				<h2 id="f-env">
-					<span class="num">{sections.env ?? ''}</span><span
-						>{kind === 'recipe'
+					<span class="num">{sections.env ?? ''}</span><span>
+						{kind === 'recipe'
 							? 'Operating conditions'
 							: kind === 'standard'
 								? 'Scope'
 								: kind === 'datasheet'
 									? 'Stack'
-									: 'Applies to'}</span
-					>
+									: 'Applies to'}
+					</span>
 				</h2>
 				<p class="hint">
 					{#if kind === 'recipe'}Each component the procedure depends on, and the versions it
@@ -630,8 +634,10 @@
 								type="button"
 								class="linkish"
 								onclick={() => (env = env.filter((_, j) => j !== i))}
-								aria-label="Remove component {i + 1}">Remove</button
+								aria-label="Remove component {i + 1}"
 							>
+								Remove
+							</button>
 							{#if rowErr('environment', i)}<p class="error">{rowErr('environment', i)}</p>{/if}
 						</fieldset>
 					{/each}
@@ -641,8 +647,9 @@
 						type="button"
 						class="linkish"
 						onclick={() => env.push({ component: '', version: '', note: '' })}
-						>Add a component</button
 					>
+						Add a component
+					</button>
 				</p>
 			</section>{/if}
 
@@ -677,8 +684,10 @@
 								type="button"
 								class="linkish"
 								onclick={() => (uses = uses.filter((_, j) => j !== i))}
-								aria-label="Remove project used {i + 1}">Remove</button
+								aria-label="Remove project used {i + 1}"
 							>
+								Remove
+							</button>
 							{#if rowErr('uses', i)}<p class="error">{rowErr('uses', i)}</p>{/if}
 						</fieldset>
 					{/each}
@@ -687,9 +696,13 @@
 					{#each projects as p (p.slug)}<option value={p.slug}>{p.title}</option>{/each}
 				</datalist>
 				<p>
-					<button type="button" class="linkish" onclick={() => uses.push({ project: '', note: '' })}
-						>Add a project it uses</button
+					<button
+						type="button"
+						class="linkish"
+						onclick={() => uses.push({ project: '', note: '' })}
 					>
+						Add a project it uses
+					</button>
 				</p>
 			</section>
 		{/if}
@@ -722,16 +735,22 @@
 								type="button"
 								class="linkish"
 								onclick={() => (codeMap = codeMap.filter((_, j) => j !== i))}
-								aria-label="Remove path {i + 1}">Remove</button
+								aria-label="Remove path {i + 1}"
 							>
+								Remove
+							</button>
 							{#if rowErr('codeMap', i)}<p class="error">{rowErr('codeMap', i)}</p>{/if}
 						</fieldset>
 					{/each}
 				</div>
 				<p>
-					<button type="button" class="linkish" onclick={() => codeMap.push({ path: '', note: '' })}
-						>Add a path</button
+					<button
+						type="button"
+						class="linkish"
+						onclick={() => codeMap.push({ path: '', note: '' })}
 					>
+						Add a path
+					</button>
 				</p>
 			</section>
 
@@ -761,8 +780,10 @@
 								type="button"
 								class="linkish"
 								onclick={() => (glossary = glossary.filter((_, j) => j !== i))}
-								aria-label="Remove term {i + 1}">Remove</button
+								aria-label="Remove term {i + 1}"
 							>
+								Remove
+							</button>
 							{#if rowErr('glossary', i)}<p class="error">{rowErr('glossary', i)}</p>{/if}
 						</fieldset>
 					{/each}
@@ -771,8 +792,10 @@
 					<button
 						type="button"
 						class="linkish"
-						onclick={() => glossary.push({ term: '', definition: '' })}>Add a term</button
+						onclick={() => glossary.push({ term: '', definition: '' })}
 					>
+						Add a term
+					</button>
 				</p>
 			</section>
 
@@ -804,33 +827,39 @@
 								class="linkish"
 								disabled={i === 0}
 								onclick={() => moveDoc(i, -1)}
-								aria-label="Move section {i + 1} up">Move up</button
+								aria-label="Move section {i + 1} up"
 							>
+								Move up
+							</button>
 							<button
 								type="button"
 								class="linkish"
 								disabled={i === docs.length - 1}
 								onclick={() => moveDoc(i, 1)}
-								aria-label="Move section {i + 1} down">Move down</button
+								aria-label="Move section {i + 1} down"
 							>
+								Move down
+							</button>
 							<button
 								type="button"
 								class="linkish"
 								onclick={() => (docs = docs.filter((_, j) => j !== i))}
-								aria-label="Remove section {i + 1}">Remove</button
+								aria-label="Remove section {i + 1}"
 							>
+								Remove
+							</button>
 						</p>
 						{#if rowErr('sections', i)}<p class="error">{rowErr('sections', i)}</p>{/if}
 					</fieldset>
 				{/each}
 				<p class="doc-add">
-					<button type="button" class="linkish" onclick={() => docs.push({ title: '', body: '' })}
-						>Add a section</button
-					>
+					<button type="button" class="linkish" onclick={() => docs.push({ title: '', body: '' })}>
+						Add a section
+					</button>
 					{#each suggestions as t (t)}
-						<button type="button" class="linkish" onclick={() => docs.push({ title: t, body: '' })}
-							>{t}</button
-						>
+						<button type="button" class="linkish" onclick={() => docs.push({ title: t, body: '' })}>
+							{t}
+						</button>
 					{/each}
 				</p>
 			</section>
@@ -868,8 +897,10 @@
 							type="button"
 							class="linkish"
 							onclick={() => (rules = rules.filter((_, j) => j !== i))}
-							aria-label="Remove rule {i + 1}">Remove</button
+							aria-label="Remove rule {i + 1}"
 						>
+							Remove
+						</button>
 						{#if rowErr('rules', i)}<p class="error">{rowErr('rules', i)}</p>{/if}
 					</fieldset>
 				{/each}
@@ -877,8 +908,10 @@
 					<button
 						type="button"
 						class="linkish"
-						onclick={() => rules.push({ level: 'must', text: '' })}>Add a rule</button
+						onclick={() => rules.push({ level: 'must', text: '' })}
 					>
+						Add a rule
+					</button>
 				</p>
 			</section>
 
@@ -900,9 +933,9 @@
 		{:else if kind !== 'datasheet' && kind !== 'article' && kind !== 'plan'}
 			<section class="part-section" aria-labelledby="f-steps">
 				<h2 id="f-steps">
-					<span class="num">{sections.steps}</span><label for="steps"
-						>{kind === 'skill' ? 'Instructions' : 'Procedure'}</label
-					>
+					<span class="num">{sections.steps}</span><label for="steps">
+						{kind === 'skill' ? 'Instructions' : 'Procedure'}
+					</label>
 				</h2>
 				<p class="hint" id="steps-hint">
 					Markdown. A numbered list: each item becomes a step readers can mark as run. Commands in
@@ -939,9 +972,9 @@
 			<section class="part-section" aria-labelledby="f-files">
 				<h2 id="f-files"><span class="num">{sections.files}</span><span>Files</span></h2>
 				<p class="hint">
-					Templates and references shipped next to SKILL.md. Text only, paths like <code
-						>templates/ci.yml</code
-					>.
+					Templates and references shipped next to SKILL.md. Text only, paths like <code>
+						templates/ci.yml
+					</code>.
 				</p>
 				{#if err('files')}<p class="error">{err('files')}</p>{/if}
 				{#each files as f, i (i)}
@@ -969,16 +1002,19 @@
 							type="button"
 							class="linkish"
 							onclick={() => (files = files.filter((_, j) => j !== i))}
-							>Remove {f.path || `file ${i + 1}`}</button
 						>
+							Remove {f.path || `file ${i + 1}`}
+						</button>
 					</fieldset>
 				{/each}
 				<p>
 					<button
 						type="button"
 						class="linkish"
-						onclick={() => files.push({ path: '', content: '' })}>Add a file</button
+						onclick={() => files.push({ path: '', content: '' })}
 					>
+						Add a file
+					</button>
 				</p>
 			</section>
 		{/if}
@@ -1009,16 +1045,20 @@
 						<button
 							type="button"
 							class="linkish"
-							onclick={() => (pits = pits.filter((_, j) => j !== i))}>Remove pitfall {i + 1}</button
+							onclick={() => (pits = pits.filter((_, j) => j !== i))}
 						>
+							Remove pitfall {i + 1}
+						</button>
 					</fieldset>
 				{/each}
 				<p>
 					<button
 						type="button"
 						class="linkish"
-						onclick={() => pits.push({ symptom: '', cause: '', fix: '' })}>Add a pitfall</button
+						onclick={() => pits.push({ symptom: '', cause: '', fix: '' })}
 					>
+						Add a pitfall
+					</button>
 				</p>
 			</section>
 		{/if}
@@ -1028,9 +1068,9 @@
 				aria-labelledby="f-notes"
 			>
 				<h2 id="f-notes">
-					<span class="num">{sections.notes}</span><label for="notes"
-						>{kind === 'standard' ? 'Rationale and exceptions' : 'Notes'}</label
-					>
+					<span class="num">{sections.notes}</span><label for="notes">
+						{kind === 'standard' ? 'Rationale and exceptions' : 'Notes'}
+					</label>
 				</h2>
 				<p class="hint" id="notes-hint">
 					{#if kind === 'standard'}Why the rules exist, and when they do not apply.{:else}Optional
@@ -1045,11 +1085,9 @@
 			<h2 id="f-sign"><span class="num"></span><span>Sign-off</span></h2>
 			{#if kind !== 'standard' && kind !== 'article' && kind !== 'plan'}
 				<div class="field">
-					<label for="verifiedOn"
-						>{kind === 'datasheet'
-							? 'Last checked against the code on'
-							: 'Last run successfully on'}</label
-					>
+					<label for="verifiedOn">
+						{kind === 'datasheet' ? 'Last checked against the code on' : 'Last run successfully on'}
+					</label>
 					<p class="hint" id="verified-hint">
 						{kind === 'datasheet'
 							? 'Leave empty if you have not checked it yourself.'
@@ -1083,16 +1121,17 @@
 					{#if err('message')}<p class="error" id="message-err">{err('message')}</p>{/if}
 				</div>{/if}
 			<div class="actions submit">
-				<button class="button" formaction="?/check" aria-busy={busy === 'check'} disabled={!!busy}
-					>{busy === 'check' ? 'Checking…' : 'Check'}</button
-				>
+				<button class="button" formaction="?/check" aria-busy={busy === 'check'} disabled={!!busy}>
+					{busy === 'check' ? 'Checking…' : 'Check'}
+				</button>
 				<button
 					class="button primary"
 					formaction="?/submit"
 					aria-busy={busy === 'submit'}
 					disabled={!!busy}
-					>{busy === 'submit' ? (local ? 'Saving…' : 'Filing…') : local ? 'Save' : 'Submit'}</button
 				>
+					{busy === 'submit' ? (local ? 'Saving…' : 'Filing…') : local ? 'Save' : 'Submit'}
+				</button>
 			</div>
 			<p class="hint after">{publishing}</p>
 		</section>

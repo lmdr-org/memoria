@@ -40,12 +40,13 @@
 			{#if data.tokens.length}
 				<div class="table-scroll">
 					<table class="spec stack">
-						<thead
-							><tr
-								><th scope="col">Name</th><th scope="col">Created</th><th scope="col">Last used</th
-								><th scope="col"><span class="visually-hidden">Revoke</span></th></tr
-							></thead
-						>
+						<thead>
+							<tr>
+								<th scope="col">Name</th><th scope="col">Created</th><th scope="col">
+									Last used
+								</th><th scope="col"><span class="visually-hidden">Revoke</span></th>
+							</tr>
+						</thead>
 						<tbody>
 							{#each data.tokens as t (t.id)}
 								<tr>
@@ -56,8 +57,10 @@
 										<form method="POST" action="?/revoke" use:enhance>
 											<input type="hidden" name="id" value={t.id} /><button
 												class="linkish"
-												type="submit">Revoke</button
+												type="submit"
 											>
+												Revoke
+											</button>
 										</form>
 									</td>
 								</tr>

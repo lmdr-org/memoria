@@ -59,8 +59,9 @@
 		<div>
 			<p class="value">
 				{#if reviewers.length}
-					{#each reviewers as h, i (h)}{i ? ', ' : ''}<a href="/u/{h}">@{h}</a
-						>{#if h === author}<span class="blank own">(author)</span>{/if}{/each}
+					{#each reviewers as h, i (h)}{i ? ', ' : ''}<a href="/u/{h}">
+							@{h}
+						</a>{#if h === author}<span class="blank own">(author)</span>{/if}{/each}
 				{:else}
 					<span class="blank">Awaiting review</span>
 				{/if}
@@ -70,9 +71,9 @@
 	{/if}
 	<div>
 		<p class="value">
-			{#if third.value}{third.value}{:else}<span class="blank"
-					>{third.label === 'Verified on' ? 'Not reported' : 'Not yet'}</span
-				>{/if}
+			{#if third.value}{third.value}{:else}<span class="blank">
+					{third.label === 'Verified on' ? 'Not reported' : 'Not yet'}
+				</span>{/if}
 		</p>
 		<p class="label">{third.label}</p>
 	</div>

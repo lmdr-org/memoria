@@ -54,9 +54,9 @@
 	<div class="gate">
 		<p>Translating needs an account, so reviewers know who they are vouching for.</p>
 		<p class="actions">
-			<a class="button primary" href="/login?next=/e/{data.slug}/translate/{data.lang}"
-				>Sign in to translate</a
-			>
+			<a class="button primary" href="/login?next=/e/{data.slug}/translate/{data.lang}">
+				Sign in to translate
+			</a>
 		</p>
 	</div>
 {/if}

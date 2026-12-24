@@ -256,9 +256,9 @@
 					</p>
 					{#each docs as doc, i (i)}
 						<fieldset class="doc-row">
-							<legend class="original" lang="en"
-								><strong>{original.sections[i]?.title}</strong></legend
-							>
+							<legend class="original" lang="en">
+								<strong>{original.sections[i]?.title}</strong>
+							</legend>
 							<details class="english">
 								<summary>The English text</summary>
 								<pre lang="en">{original.sections[i]?.body}</pre>
@@ -297,9 +297,9 @@
 					{#if err('message')}<p class="error">{err('message')}</p>{/if}
 				</div>{/if}
 			<div class="actions submit">
-				<button class="button primary" aria-busy={busy} disabled={busy}
-					>{busy ? 'Saving…' : `Save the ${into} translation`}</button
-				>
+				<button class="button primary" aria-busy={busy} disabled={busy}>
+					{busy ? 'Saving…' : `Save the ${into} translation`}
+				</button>
 				<a href="/e/{slug}?lang={lang}">Cancel</a>
 			</div>
 			<p class="after">

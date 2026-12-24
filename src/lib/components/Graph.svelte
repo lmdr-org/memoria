@@ -84,9 +84,13 @@
 		{/each}
 
 		{#each edges as e (`${e.from}>${e.to}`)}
-			<path class="edge {e.kind}" class:on={!!focus && (e.from === focus || e.to === focus)} d={e.d}
-				><title>{e.from} → {e.to}{e.note ? `: ${e.note}` : ''}</title></path
+			<path
+				class="edge {e.kind}"
+				class:on={!!focus && (e.from === focus || e.to === focus)}
+				d={e.d}
 			>
+				<title>{e.from} → {e.to}{e.note ? `: ${e.note}` : ''}</title>
+			</path>
 		{/each}
 
 		{#each nodes as n (n.slug)}
@@ -107,9 +111,9 @@
 				<line class="row" x1={n.x} x2={n.x + n.w} y1={n.y + ROW - 4} y2={n.y + ROW - 4} />
 				<text class="name" x={n.x} y={n.y + mid + 4}>{shown(n)}</text>
 				{#if n.open}
-					<text class="open" x={n.x + n.w} y={n.y + mid + 4} text-anchor="end"
-						>{n.open}{n.total ? `/${n.total}` : ''}</text
-					>
+					<text class="open" x={n.x + n.w} y={n.y + mid + 4} text-anchor="end">
+						{n.open}{n.total ? `/${n.total}` : ''}
+					</text>
 				{/if}
 			</a>
 		{/each}

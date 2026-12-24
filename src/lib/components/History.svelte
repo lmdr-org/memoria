@@ -39,8 +39,10 @@
 						<a
 							class="row-link"
 							href="/e/{slug}?rev={r.number}"
-							aria-current={r.number === current ? 'page' : undefined}>r{r.number}</a
-						>{#if r.number === current}<span class="shown">shown</span>{/if}
+							aria-current={r.number === current ? 'page' : undefined}
+						>
+							r{r.number}
+						</a>{#if r.number === current}<span class="shown">shown</span>{/if}
 					</td>
 					<td data-label="Date" class="nowrap">{formatDate(r.publishedAt ?? r.createdAt)}</td>
 					<td>{r.message} <a class="sub" href="/r/{r.id}">Review record</a></td>
@@ -48,9 +50,9 @@
 					<td data-label="Reviewed by">
 						{#if r.reviewers.length}
 							{#each r.reviewers as h, i (h)}{i ? ', ' : ''}<a href="/u/{h}">@{h}</a>{/each}
-						{:else if r.ticks}<span class="muted">no new text</span>{:else}<span class="muted"
-								>none yet</span
-							>{/if}
+						{:else if r.ticks}<span class="muted">no new text</span>{:else}<span class="muted">
+								none yet
+							</span>{/if}
 					</td>
 					<td><State state={r.status} /></td>
 					<td data-label="SHA-256" class="nowrap"><code class="hash">{shortHash(r.hash)}</code></td>

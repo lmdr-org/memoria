@@ -58,13 +58,15 @@
 	</form>
 	{#if data.invites.length}
 		<table class="spec stack invites">
-			<thead
-				><tr
-					><th scope="col">For</th><th scope="col">Role</th><th scope="col">Expires</th><th
-						scope="col"><span class="visually-hidden">Revoke</span></th
-					></tr
-				></thead
-			>
+			<thead>
+				<tr>
+					<th scope="col">For</th><th scope="col">Role</th><th scope="col">Expires</th><th
+						scope="col"
+					>
+						<span class="visually-hidden">Revoke</span>
+					</th>
+				</tr>
+			</thead>
 			<tbody>
 				{#each data.invites as i (i.id)}
 					<tr>
@@ -73,8 +75,9 @@
 						<td data-label="Expires" class="nowrap">{i.expires}</td>
 						<td class="right">
 							<form method="POST" action="?/revoke" use:enhance>
-								<input type="hidden" name="id" value={i.id} /><button class="linkish">Revoke</button
-								>
+								<input type="hidden" name="id" value={i.id} /><button class="linkish">
+									Revoke
+								</button>
 							</form>
 						</td>
 					</tr>
@@ -125,9 +128,9 @@
 							{#if u.id !== data.me}
 								{#if u.provider === 'local'}
 									<form method="POST" action="?/reset" use:enhance>
-										<input type="hidden" name="id" value={u.id} /><button class="linkish"
-											>Reset link</button
-										>
+										<input type="hidden" name="id" value={u.id} /><button class="linkish">
+											Reset link
+										</button>
 									</form>
 								{/if}
 								<form method="POST" action="?/ban" use:enhance>

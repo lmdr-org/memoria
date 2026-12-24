@@ -64,8 +64,10 @@
 							class="linkish"
 							formaction="?/clear"
 							name="provider"
-							value="oidc">Turn off</button
-						>{/if}
+							value="oidc"
+						>
+							Turn off
+						</button>{/if}
 				</div>
 			</form>
 		{/if}
@@ -103,8 +105,10 @@
 							class="linkish"
 							formaction="?/clear"
 							name="provider"
-							value="github">Turn off</button
-						>{/if}
+							value="github"
+						>
+							Turn off
+						</button>{/if}
 				</div>
 			</form>
 		{/if}
@@ -146,8 +150,10 @@
 							class="linkish"
 							formaction="?/clear"
 							name="provider"
-							value="gitlab">Turn off</button
-						>{/if}
+							value="gitlab"
+						>
+							Turn off
+						</button>{/if}
 				</div>
 			</form>
 		{/if}

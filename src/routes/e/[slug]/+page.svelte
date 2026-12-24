@@ -156,15 +156,16 @@
 	lang={langAttr(data.lang)}
 >
 	{#snippet docline()}
-		<span class="kind"
-			>{kind === 'datasheet' && data.about
+		<span class="kind">
+			{kind === 'datasheet' && data.about
 				? `${ABOUT_LABELS[data.about].one} datasheet`
-				: KIND_LABELS[kind].one}</span
-		>
+				: KIND_LABELS[kind].one}
+		</span>
 		{#if data.plan}
 			{#if data.plan.target}· <span class="mono nowrap">{data.plan.target}</span>{/if}
-			{#if data.plan.stage}· <span class="stage-word">{STAGE_LABELS[data.plan.stage].one}</span
-				>{/if}
+			{#if data.plan.stage}· <span class="stage-word">
+					{STAGE_LABELS[data.plan.stage].one}
+				</span>{/if}
 		{/if}
 		{#if data.project && data.project.slug !== data.slug}· of
 			<a href="/e/{data.project.slug}">{data.project.title ?? data.project.slug}</a>{/if}
@@ -178,10 +179,13 @@
 			<span class="nowrap">· <State state={data.state} /></span>
 		{/if}
 		{#if !data.demo && (kind === 'article' || kind === 'plan')}· <a
-				href={translated ? translateHref : `/e/${data.slug}/edit`}>Edit</a
-			>{/if}
-		{#if kind === 'datasheet' && data.about === 'project'}· <a href="/graph/{data.slug}">Graph</a
-			>{/if}
+				href={translated ? translateHref : `/e/${data.slug}/edit`}
+			>
+				Edit
+			</a>{/if}
+		{#if kind === 'datasheet' && data.about === 'project'}· <a href="/graph/{data.slug}">
+				Graph
+			</a>{/if}
 	{/snippet}
 	{#snippet side()}
 		{#if data.langs.length}
@@ -191,8 +195,10 @@
 						href={langHref(l)}
 						hreflang={l}
 						lang={l}
-						aria-current={data.lang === l ? 'true' : undefined}>{LANG_NAMES[l].native}</a
+						aria-current={data.lang === l ? 'true' : undefined}
 					>
+						{LANG_NAMES[l].native}
+					</a>
 				{/each}
 			</nav>
 		{/if}
@@ -243,8 +249,10 @@
 		<p>
 			This revision is live for people but nobody has reviewed it yet.
 			{#if data.agentsGet}Agents still get the reviewed <a
-					href="/e/{data.slug}?rev={data.agentsGet.number}">r{data.agentsGet.number}</a
-				>.{:else}Agents get nothing from this entry until a revision is reviewed.{/if}
+					href="/e/{data.slug}?rev={data.agentsGet.number}"
+				>
+					r{data.agentsGet.number}
+				</a>.{:else}Agents get nothing from this entry until a revision is reviewed.{/if}
 			<a href="/r/{r.id}">Review r{r.number}</a>
 		</p>
 	</div>
@@ -252,8 +260,9 @@
 	<div class="notice spot">
 		<State state="pending" />
 		<p>
-			This is a proposed edit. People read <a href="/e/{data.slug}">r{data.current?.number}</a
-			>{#if data.agentsGet}, agents get r{data.agentsGet.number}{/if}.
+			This is a proposed edit. People read <a href="/e/{data.slug}">
+				r{data.current?.number}
+			</a>{#if data.agentsGet}, agents get r{data.agentsGet.number}{/if}.
 			<a href="/r/{r.id}">Review r{r.number}</a>
 		</p>
 	</div>
@@ -269,8 +278,9 @@
 		<State state={data.state} />
 		<p>
 			This is r{r.number}, kept for the record.
-			{#if data.current}The current revision is <a href="/e/{data.slug}">r{data.current.number}</a
-				>.{/if}
+			{#if data.current}The current revision is <a href="/e/{data.slug}">
+					r{data.current.number}
+				</a>.{/if}
 		</p>
 	</div>
 {/if}
@@ -428,19 +438,20 @@
 						<h3 class="group">{g.label}</h3>
 						<div class="table-scroll">
 							<table class="spec stack codemap relations">
-								<thead
-									><tr><th scope="col">{words.project}</th><th scope="col">{words.whatFor}</th></tr
-									></thead
-								>
+								<thead>
+									<tr><th scope="col">{words.project}</th><th scope="col">{words.whatFor}</th></tr>
+								</thead>
 								<tbody>
 									{#each g.rows as x (x.slug)}
-										<tr
-											><td
-												>{#if x.title}<a href="/e/{x.slug}">{x.title}</a>{:else}<span
-														class="mono muted">{x.slug}</span
-													>{/if}</td
-											><td data-label={x.note ? words.whatFor : undefined}>{x.note}</td></tr
-										>
+										<tr>
+											<td>
+												{#if x.title}<a href="/e/{x.slug}">{x.title}</a>{:else}<span
+														class="mono muted"
+													>
+														{x.slug}
+													</span>{/if}
+											</td><td data-label={x.note ? words.whatFor : undefined}>{x.note}</td>
+										</tr>
 									{/each}
 								</tbody>
 							</table>
@@ -459,16 +470,16 @@
 				>
 					<div class="table-scroll">
 						<table class="spec stack codemap">
-							<thead
-								><tr><th scope="col">{words.path}</th><th scope="col">{words.holds}</th></tr></thead
-							>
+							<thead>
+								<tr><th scope="col">{words.path}</th><th scope="col">{words.holds}</th></tr>
+							</thead>
 							<tbody>
 								{#each data.codeMap as c (c.path)}
-									<tr
-										><td><code>{c.path}</code></td><td data-label={c.note ? words.holds : undefined}
-											>{c.note}</td
-										></tr
-									>
+									<tr>
+										<td><code>{c.path}</code></td><td data-label={c.note ? words.holds : undefined}>
+											{c.note}
+										</td>
+									</tr>
 								{/each}
 							</tbody>
 						</table>
@@ -508,15 +519,15 @@
 							{#each g.rows as m (m.slug)}
 								<li lang={m.lang === data.lang ? undefined : m.lang}>
 									<a href="/e/{m.slug}">{m.title}</a>
-									{#if m.kind === 'plan'}<span class="plan-state"
-											>{[
+									{#if m.kind === 'plan'}<span class="plan-state">
+											{[
 												m.target,
 												m.stage ? STAGE_LABELS[m.stage].one : '',
 												`${m.total - m.open} of ${m.total} done`
 											]
 												.filter(Boolean)
-												.join(' · ')}</span
-										>{/if}
+												.join(' · ')}
+										</span>{/if}
 									<span class="muted">{m.summary}</span>
 								</li>
 							{/each}
@@ -560,8 +571,10 @@
 					{:else}
 						Applies to projects whose stack includes
 						{#each data.tags as t, i (t)}{i ? (i === data.tags.length - 1 ? ' or ' : ', ') : ''}<a
-								href="/?tag={t}"><code>{t}</code></a
-							>{/each}.
+								href="/?tag={t}"
+							>
+								<code>{t}</code>
+							</a>{/each}.
 					{/if}
 					Agents receive it through <code>standards</code>.
 				</p>
@@ -809,27 +822,27 @@
 				{/if}
 				{#if data.translatable && !data.demo}
 					<li>
-						<a href={translateHref}
-							>{data.langs.includes(fr) ? 'Edit' : 'Write'} the {LANG_NAMES[fr].english} translation</a
-						>
+						<a href={translateHref}>
+							{data.langs.includes(fr) ? 'Edit' : 'Write'} the {LANG_NAMES[fr].english} translation
+						</a>
 					</li>
 				{/if}
 				<li>
-					<a href="/e/{data.slug}/source.md" download="{data.slug}.md"
-						>Download its Markdown source</a
-					>
+					<a href="/e/{data.slug}/source.md" download="{data.slug}.md">
+						Download its Markdown source
+					</a>
 				</li>
 				{#each data.langs as l (l)}
 					<li>
-						<a href="/e/{data.slug}/source.md?lang={l}" download="{data.slug}.{l}.md"
-							>Download the {LANG_NAMES[l].english} source</a
-						>
+						<a href="/e/{data.slug}/source.md?lang={l}" download="{data.slug}.{l}.md">
+							Download the {LANG_NAMES[l].english} source
+						</a>
 					</li>
 				{/each}
 				{#if data.awaiting}<li>
-						<a href="/r/{r.id}"
-							>{data.viewerCanApprove ? 'Review' : 'See the review of'} this revision</a
-						>
+						<a href="/r/{r.id}">
+							{data.viewerCanApprove ? 'Review' : 'See the review of'} this revision
+						</a>
 					</li>{/if}
 				{#if data.current && !data.file && !data.demo}
 					<li>

@@ -23,16 +23,16 @@
 </SheetHead>
 
 <p class="legend">
-	<span class="key"
-		><svg width="34" height="8" aria-hidden="true"><path d="M1 4h32" /></svg> uses or is part of</span
-	>
-	<span class="key"
-		><svg width="34" height="8" aria-hidden="true"><path class="link" d="M1 4h32" /></svg> links to</span
-	>
-	<span class="key"
-		><svg width="34" height="8" aria-hidden="true"><path class="plan" d="M1 4h32" /></svg> a plan's tasks
-		reach it</span
-	>
+	<span class="key">
+		<svg width="34" height="8" aria-hidden="true"><path d="M1 4h32" /></svg> uses or is part of
+	</span>
+	<span class="key">
+		<svg width="34" height="8" aria-hidden="true"><path class="link" d="M1 4h32" /></svg> links to
+	</span>
+	<span class="key">
+		<svg width="34" height="8" aria-hidden="true"><path class="plan" d="M1 4h32" /></svg> a plan's tasks
+		reach it
+	</span>
 </p>
 
 <Graph
@@ -47,9 +47,9 @@
 
 {#if !l.left.length && !l.right.length}
 	<p class="none">
-		Nothing ties {data.title} to another project yet. Its datasheet can name the suite it is part of (<code
-			>part_of:</code
-		>) and the projects it uses (<code>## Uses</code>).
+		Nothing ties {data.title} to another project yet. Its datasheet can name the suite it is part of (<code>
+			part_of:
+		</code>) and the projects it uses (<code>## Uses</code>).
 	</p>
 {/if}
 

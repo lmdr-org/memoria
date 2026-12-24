@@ -103,51 +103,55 @@ Anything else. Link other entries as [[slug]].`;
 		<Section id="kinds" num="1" title="Six kinds of entry">
 			<div class="table-scroll">
 				<table class="spec stack">
-					<thead
-						><tr
-							><th scope="col">Type</th><th scope="col">Answers</th><th scope="col">Made of</th><th
-								scope="col">Agents get it through</th
-							></tr
-						></thead
-					>
+					<thead>
+						<tr>
+							<th scope="col">Type</th><th scope="col">Answers</th><th scope="col">Made of</th><th
+								scope="col"
+							>
+								Agents get it through
+							</th>
+						</tr>
+					</thead>
 					<tbody>
-						<tr
-							><td><strong>Article</strong></td><td>What is this about, and why?</td><td
-								>Free Markdown for people: a lead, then a numbered section per <code>##</code> heading</td
-							><td data-label="Agents"><code>get</code> by part, listed by <code>context</code></td
-							></tr
-						>
-						<tr
-							><td><strong>Standard</strong></td><td>How must we do this?</td><td
-								>Scope, numbered MUST / SHOULD / MAY rules, examples, rationale</td
-							><td data-label="Agents"><code>standards</code>, by the project’s tags</td></tr
-						>
-						<tr
-							><td><strong>Recipe</strong></td><td>How did we solve this?</td><td
-								>Operating conditions, steps, verification, pitfalls</td
-							><td data-label="Agents"><code>search</code>, <code>get</code></td></tr
-						>
-						<tr
-							><td><strong>Skill</strong></td><td>How should an agent do this?</td><td
-								>When to use it, instructions, files, pitfalls</td
-							><td data-label="Agents"><code>skill</code>, or installed as <code>SKILL.md</code></td
-							></tr
-						>
-						<tr
-							><td><strong>Datasheet</strong></td><td>What is this, and how does it work?</td><td
-								>A project, a feature or a business domain: key facts, stack, code map, glossary,
-								sections</td
-							><td data-label="Agents"
-								><code>context</code> for a project, <code>map</code>, <code>get</code> by section</td
-							></tr
-						>
-						<tr
-							><td><strong>Plan</strong></td><td>What is left to do?</td><td
-								>A project’s next version or workstream: why, then tasks that agents and people tick</td
-							><td data-label="Agents"
-								><code>todo</code>, <code>context</code>; ticked with <code>task</code></td
-							></tr
-						>
+						<tr>
+							<td><strong>Article</strong></td><td>What is this about, and why?</td><td>
+								Free Markdown for people: a lead, then a numbered section per <code>##</code> heading
+							</td><td data-label="Agents">
+								<code>get</code> by part, listed by <code>context</code>
+							</td>
+						</tr>
+						<tr>
+							<td><strong>Standard</strong></td><td>How must we do this?</td><td>
+								Scope, numbered MUST / SHOULD / MAY rules, examples, rationale
+							</td><td data-label="Agents"><code>standards</code>, by the project’s tags</td>
+						</tr>
+						<tr>
+							<td><strong>Recipe</strong></td><td>How did we solve this?</td><td>
+								Operating conditions, steps, verification, pitfalls
+							</td><td data-label="Agents"><code>search</code>, <code>get</code></td>
+						</tr>
+						<tr>
+							<td><strong>Skill</strong></td><td>How should an agent do this?</td><td>
+								When to use it, instructions, files, pitfalls
+							</td><td data-label="Agents">
+								<code>skill</code>, or installed as <code>SKILL.md</code>
+							</td>
+						</tr>
+						<tr>
+							<td><strong>Datasheet</strong></td><td>What is this, and how does it work?</td><td>
+								A project, a feature or a business domain: key facts, stack, code map, glossary,
+								sections
+							</td><td data-label="Agents">
+								<code>context</code> for a project, <code>map</code>, <code>get</code> by section
+							</td>
+						</tr>
+						<tr>
+							<td><strong>Plan</strong></td><td>What is left to do?</td><td>
+								A project’s next version or workstream: why, then tasks that agents and people tick
+							</td><td data-label="Agents">
+								<code>todo</code>, <code>context</code>; ticked with <code>task</code>
+							</td>
+						</tr>
 					</tbody>
 				</table>
 			</div>
@@ -229,20 +233,20 @@ Anything else. Link other entries as [[slug]].`;
 			</p>
 			<div class="table-scroll">
 				<table class="spec stack">
-					<thead
-						><tr
-							><th scope="col">Check</th><th scope="col">Outcome</th><th scope="col"
-								>What it looks for</th
-							></tr
-						></thead
-					>
+					<thead>
+						<tr>
+							<th scope="col">Check</th><th scope="col">Outcome</th><th scope="col">
+								What it looks for
+							</th>
+						</tr>
+					</thead>
 					<tbody>
 						{#each checks as [label, outcome, what] (label)}
 							<tr>
 								<td><strong>{label}</strong></td>
-								<td data-label="Outcome"
-									><span class="state" class:refused={outcome === 'Refused'}>{outcome}</span></td
-								>
+								<td data-label="Outcome">
+									<span class="state" class:refused={outcome === 'Refused'}>{outcome}</span>
+								</td>
 								<td>{what}</td>
 							</tr>
 						{/each}
@@ -260,41 +264,41 @@ Anything else. Link other entries as [[slug]].`;
 			{:else}
 				<div class="table-scroll">
 					<table class="spec stack">
-						<thead
-							><tr
-								><th scope="col">Role</th><th scope="col">Can</th><th scope="col">How you get it</th
-								></tr
-							></thead
-						>
+						<thead>
+							<tr>
+								<th scope="col">Role</th><th scope="col">Can</th><th scope="col">How you get it</th>
+							</tr>
+						</thead>
 						<tbody>
-							<tr
-								><td><strong>Member</strong></td><td
-									>Read, propose and edit entries, report problems, create tokens for agents.</td
-								><td data-label="How"
-									>Sign in{data.instance.visibility === 'members'
+							<tr>
+								<td><strong>Member</strong></td><td>
+									Read, propose and edit entries, report problems, create tokens for agents.
+								</td><td data-label="How">
+									Sign in{data.instance.visibility === 'members'
 										? ', by invitation or single sign-on'
-										: ''}.</td
-								></tr
-							>
-							<tr
-								><td><strong>Reviewer</strong></td><td>Approve, object to or revert recipes.</td><td
+										: ''}.
+								</td>
+							</tr>
+							<tr>
+								<td><strong>Reviewer</strong></td><td>Approve, object to or revert recipes.</td><td
 									data-label="How"
-									>Granted by an admin{#if data.reviewerAfter}, or after {counted(
+								>
+									Granted by an admin{#if data.reviewerAfter}, or after {counted(
 											data.reviewerAfter,
 											'reviewed revision'
-										)}{/if}.</td
-								></tr
-							>
-							<tr
-								><td><strong>Space owner</strong></td><td
-									>Approve or reject the standards and skills of their space, and its recipes.</td
-								><td data-label="How">Named by an admin, per space.</td></tr
-							>
-							<tr
-								><td><strong>Admin</strong></td><td
-									>All of the above, plus settings, spaces, people, sign-in and reports.</td
-								><td data-label="How">The first account, or granted by an admin.</td></tr
-							>
+										)}{/if}.
+								</td>
+							</tr>
+							<tr>
+								<td><strong>Space owner</strong></td><td>
+									Approve or reject the standards and skills of their space, and its recipes.
+								</td><td data-label="How">Named by an admin, per space.</td>
+							</tr>
+							<tr>
+								<td><strong>Admin</strong></td><td>
+									All of the above, plus settings, spaces, people, sign-in and reports.
+								</td><td data-label="How">The first account, or granted by an admin.</td>
+							</tr>
 						</tbody>
 					</table>
 				</div>
@@ -312,46 +316,46 @@ Anything else. Link other entries as [[slug]].`;
 				agents file it through <code>POST /api/entries</code> or the <code>propose</code> tool.
 			</p>
 			<div class="code skeleton">
-				<span class="code-lang">md</span><button type="button" class="code-copy" data-copy hidden
-					>Copy</button
-				>
+				<span class="code-lang">md</span><button type="button" class="code-copy" data-copy hidden>
+					Copy
+				</button>
 				<pre><code>{skeleton}</code></pre>
 			</div>
 			<div class="table-scroll">
 				<table class="spec stack">
 					<thead><tr><th scope="col">Type</th><th scope="col">Sections, in order</th></tr></thead>
 					<tbody>
-						<tr
-							><td><strong>Article</strong></td><td
-								>None: after the front matter, the text is kept as written. Its <code>##</code> headings
-								make its parts.</td
-							></tr
-						>
-						<tr
-							><td><strong>Recipe</strong></td><td
-								>Operating conditions, Procedure, Verification, Pitfalls, Notes</td
-							></tr
-						>
-						<tr
-							><td><strong>Standard</strong></td><td
-								>Scope, Rules as <code>- MUST: …</code>, <code>- SHOULD: …</code> and
-								<code>- MAY: …</code> lines, Examples, Rationale and exceptions</td
-							></tr
-						>
-						<tr
-							><td><strong>Skill</strong></td><td
-								>When to use it, Applies to, Instructions, Verification, one
-								<code>## File: path</code> per file with a single fenced block, Pitfalls, Notes</td
-							></tr
-						>
-						<tr
-							><td><strong>Datasheet</strong></td><td
-								>Key facts as a list, Stack, Code map as <code>| Path | What it holds |</code>,
+						<tr>
+							<td><strong>Article</strong></td><td>
+								None: after the front matter, the text is kept as written. Its <code>##</code> headings
+								make its parts.
+							</td>
+						</tr>
+						<tr>
+							<td><strong>Recipe</strong></td><td>
+								Operating conditions, Procedure, Verification, Pitfalls, Notes
+							</td>
+						</tr>
+						<tr>
+							<td><strong>Standard</strong></td><td>
+								Scope, Rules as <code>- MUST: …</code>, <code>- SHOULD: …</code> and
+								<code>- MAY: …</code> lines, Examples, Rationale and exceptions
+							</td>
+						</tr>
+						<tr>
+							<td><strong>Skill</strong></td><td>
+								When to use it, Applies to, Instructions, Verification, one
+								<code>## File: path</code> per file with a single fenced block, Pitfalls, Notes
+							</td>
+						</tr>
+						<tr>
+							<td><strong>Datasheet</strong></td><td>
+								Key facts as a list, Stack, Code map as <code>| Path | What it holds |</code>,
 								Glossary as <code>| Term | Meaning |</code>, then any other <code>##</code> heading
 								starts a section of its own. <code>about:</code> project, feature or domain;
-								<code>project:</code> names the project it belongs to.</td
-							></tr
-						>
+								<code>project:</code> names the project it belongs to.
+							</td>
+						</tr>
 					</tbody>
 				</table>
 			</div>
@@ -365,10 +369,10 @@ Anything else. Link other entries as [[slug]].`;
 				Articles and datasheets can also be read in French. A translation is a file of its own
 				beside the original, <code>slug.fr.md</code>, with <code>lang: fr</code> and the original’s
 				slug in its front matter, then only the words: the title and summary, an article’s text, a
-				datasheet’s key facts (<code>## Faits clés</code>), code map notes (<code
-					>## Plan du code</code
-				>), glossary (<code>## Glossaire</code>) and sections. The stack, the paths, the tags and
-				the project stay the original’s, and agents keep reading the English. When the English
+				datasheet’s key facts (<code>## Faits clés</code>), code map notes (<code>
+					## Plan du code
+				</code>), glossary (<code>## Glossaire</code>) and sections. The stack, the paths, the tags
+				and the project stay the original’s, and agents keep reading the English. When the English
 				changes and the French does not, the French is shown as behind until someone updates it.
 			</p>
 		</Section>
@@ -397,55 +401,57 @@ Anything else. Link other entries as [[slug]].`;
 		<Section id="modes" num="7" title="Two ways to run it">
 			<div class="table-scroll">
 				<table class="spec stack">
-					<thead
-						><tr
-							><th scope="col"></th><th scope="col">Instance</th><th scope="col"
-								>Local, beside a project</th
-							></tr
-						></thead
-					>
+					<thead>
+						<tr>
+							<th scope="col"></th><th scope="col">Instance</th><th scope="col">
+								Local, beside a project
+							</th>
+						</tr>
+					</thead>
 					<tbody>
-						<tr
-							><td><strong>For</strong></td><td data-label="Instance"
-								>An organisation or a community, on a server.</td
-							><td data-label="Local">One project, on each developer’s machine, in a container.</td
-							></tr
-						>
-						<tr
-							><td><strong>Entries</strong></td><td data-label="Instance"
-								>In its database, with every revision.</td
-							><td data-label="Local"
-								>Memoria Markdown files in the repository’s <code>.memoria/</code>.</td
-							></tr
-						>
-						<tr
-							><td><strong>Review</strong></td><td data-label="Instance"
-								>In Memoria, by space owners and reviewers.</td
-							><td data-label="Local">In git, through merge or pull requests.</td></tr
-						>
-						<tr
-							><td><strong>Accounts</strong></td><td data-label="Instance"
-								>Sign-in, roles, tokens for agents.</td
-							><td data-label="Local">None: it answers on localhost only.</td></tr
-						>
-						<tr
-							><td><strong>Started by</strong></td><td data-label="Instance"
-								>The setup page, once.</td
-							><td data-label="Local"><code>MEMORIA_DIR</code> pointing at the mounted folder.</td
-							></tr
-						>
-						<tr
-							><td><strong>Together</strong></td><td data-label="Instance"
-								>Receives each project’s <code>.memoria/</code> from its CI, in the project’s space.</td
-							><td data-label="Local">Its files reach the instance after each merge.</td></tr
-						>
+						<tr>
+							<td><strong>For</strong></td><td data-label="Instance">
+								An organisation or a community, on a server.
+							</td><td data-label="Local">
+								One project, on each developer’s machine, in a container.
+							</td>
+						</tr>
+						<tr>
+							<td><strong>Entries</strong></td><td data-label="Instance">
+								In its database, with every revision.
+							</td><td data-label="Local">
+								Memoria Markdown files in the repository’s <code>.memoria/</code>.
+							</td>
+						</tr>
+						<tr>
+							<td><strong>Review</strong></td><td data-label="Instance">
+								In Memoria, by space owners and reviewers.
+							</td><td data-label="Local">In git, through merge or pull requests.</td>
+						</tr>
+						<tr>
+							<td><strong>Accounts</strong></td><td data-label="Instance">
+								Sign-in, roles, tokens for agents.
+							</td><td data-label="Local">None: it answers on localhost only.</td>
+						</tr>
+						<tr>
+							<td><strong>Started by</strong></td><td data-label="Instance">
+								The setup page, once.
+							</td><td data-label="Local">
+								<code>MEMORIA_DIR</code> pointing at the mounted folder.
+							</td>
+						</tr>
+						<tr>
+							<td><strong>Together</strong></td><td data-label="Instance">
+								Receives each project’s <code>.memoria/</code> from its CI, in the project’s space.
+							</td><td data-label="Local">Its files reach the instance after each merge.</td>
+						</tr>
 					</tbody>
 				</table>
 			</div>
 			<p class="note">
-				The same image does both. <a href="/connect{data.local ? '#run' : '#local'}"
-					>Connect an agent</a
-				> gives the commands.
+				The same image does both. <a href="/connect{data.local ? '#run' : '#local'}">
+					Connect an agent
+				</a> gives the commands.
 			</p>
 			<p class="note">
 				The pages use code and fonts from other projects:
